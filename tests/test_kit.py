@@ -119,6 +119,21 @@ class Conferir(unittest.TestCase):
         r = conferir(txt)
         self.assertEqual(r["achados"], [])
 
+    def test_casos_do_revisor(self):
+        txt = ("**ACHADO**: Valor médio por compra | **mostra**: 310 reais | **certo**: 126.000 ÷ 600 = 210 | por quê: conta\n"
+               "ACHADO: Taxa de visitas que viram pedido | mostra: 30% | certo: 600 de 20.000 = 3% | por quê: conta\n"
+               "ACHADO: Rodapé da tabela | mostra: 116 mil | certo: 126 mil | por quê: soma das semanas\n"
+               "ACHADO: Indicador da meta | mostra: vermelho | certo: — | por quê: 105% batida e pintada de vermelho\n"
+               "ACHADO: Compradores novos | mostra: número cortado | certo: — | por quê: impossível com 600 pedidos\n"
+               "ACHADO: Devoluções | mostra: de 3 para 40 | certo: — | por quê: salto sem anotação")
+        r = conferir(txt)
+        self.assertTrue(r["aprovado"], r)
+
+    def test_copia_de_valor_sem_conta_nao_pontua(self):
+        r = conferir("ACHADO: Devoluções | mostra: 40 | certo: 40 | por quê: x\nACHADO: Clientes | mostra: 1.284.000 | certo: 1.284.000 | por quê: x")
+        self.assertEqual(r["achados"], [])
+        self.assertEqual(r["alarmes_falsos"], [])
+
     def test_gabarito_bate_com_o_painel(self):
         html = (RAIZ / "bancada" / "painel-vendas.html").read_text(encoding="utf-8")
         for v in ["R$ 126.000", "R$ 310", "30%", "R$ 116.000", "105%", "1.284.000", ">40<"]:

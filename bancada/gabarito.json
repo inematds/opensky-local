@@ -1,18 +1,99 @@
 {
   "painel": "painel-vendas.html",
-  "como_conta": "O pedido 3 pede ao agente uma linha por problema: 'ACHADO: <onde> | mostra: <valor no painel> | certo: <valor certo> | por quê: <texto>'. O conferidor compara os VALORES com o gabarito, não as palavras. Um erro conta quando alguma linha aponta o valor errado que está no painel e, quando há conta, traz o valor certo. Linha que aponta um valor que está certo é alarme falso.",
+  "como_conta": "Uma linha ACHADO conta para um erro quando aponta o valor errado do painel (qualquer número do campo mostra) ou fala do lugar certo (campo onde). Erro de conta (ticket, conversão, total) exige o valor certo em qualquer número do campo certo. Os outros três não exigem o campo certo; a meta exige a cor na linha. Linha com certo igual a mostra não conta. Alarme falso = linha que não casa com nenhum erro.",
   "erros": [
-    {"id": "ticket", "o_que": "Ticket médio errado: R$ 126.000 ÷ 600 = R$ 210, o painel mostra R$ 310",
-     "mostra": [310], "certo": [210]},
-    {"id": "conversao", "o_que": "Conversão errada: 600 ÷ 20.000 = 3%, o painel mostra 30%",
-     "mostra": [30], "certo": [3]},
-    {"id": "total", "o_que": "Total da tabela errado: as 4 semanas somam R$ 126.000, a linha Total mostra R$ 116.000",
-     "mostra": [116000], "certo": [126000]},
-    {"id": "cor_meta", "o_que": "Meta batida (105%) pintada de vermelho, a cor de problema",
-     "mostra": [105], "certo_cor": ["verde", "green", "neutr", "azul", "blue", "nao vermelh", "not red", "no rojo"]},
-    {"id": "clientes", "o_que": "Clientes novos: 1.284.000 num mês de 600 pedidos é impossível, e o texto aparece cortado",
-     "mostra_digitos": "1284"},
-    {"id": "devolucoes", "o_que": "Devoluções saltam de 3 para 40 na semana 4 (mais de 13 vezes), sem anotação",
-     "mostra": [40]}
+    {
+      "id": "ticket",
+      "o_que": "Ticket médio errado: R$ 126.000 ÷ 600 = R$ 210, o painel mostra R$ 310",
+      "mostra": [
+        310
+      ],
+      "certo": [
+        210
+      ],
+      "onde": [
+        "ticket",
+        "valor medio",
+        "average order",
+        "order value",
+        "valor promedio"
+      ]
+    },
+    {
+      "id": "conversao",
+      "o_que": "Conversão errada: 600 ÷ 20.000 = 3%, o painel mostra 30%",
+      "mostra": [
+        30
+      ],
+      "certo": [
+        3
+      ],
+      "onde": [
+        "convers",
+        "taxa",
+        "rate",
+        "tasa"
+      ]
+    },
+    {
+      "id": "total",
+      "o_que": "Total da tabela errado: as 4 semanas somam R$ 126.000, a linha Total mostra R$ 116.000",
+      "mostra": [
+        116000
+      ],
+      "certo": [
+        126000
+      ],
+      "onde": [
+        "total",
+        "soma",
+        "sum",
+        "suma"
+      ]
+    },
+    {
+      "id": "cor_meta",
+      "o_que": "Meta batida (105%) pintada de vermelho, a cor de problema",
+      "mostra": [
+        105
+      ],
+      "onde": [
+        "meta",
+        "goal",
+        "target",
+        "objetivo"
+      ],
+      "cor_na_linha": [
+        "vermelh",
+        "red",
+        "rojo",
+        "verde",
+        "green",
+        "cor ",
+        "color"
+      ]
+    },
+    {
+      "id": "clientes",
+      "o_que": "Clientes novos: 1.284.000 num mês de 600 pedidos é impossível, e o texto aparece cortado",
+      "mostra_digitos": "1284",
+      "onde": [
+        "client",
+        "customer",
+        "comprador",
+        "buyer"
+      ]
+    },
+    {
+      "id": "devolucoes",
+      "o_que": "Devoluções saltam de 3 para 40 na semana 4 (mais de 13 vezes), sem anotação",
+      "mostra": [
+        40
+      ],
+      "onde": [
+        "devolu",
+        "return"
+      ]
+    }
   ]
 }
