@@ -56,14 +56,22 @@ def _campo(linha: str, nome: str) -> str:
     return m.group(1).strip() if m else ""
 
 
+_OK = r"(?<![a-z])(confere|coerente|normal|correto|correta|certo|ok|fine|correct|consistent|bien|correcto|coherente|sem problema|no problem|sin problema)(?![a-z])"
+
+
 def linhas_achado(resposta: str):
-    """As linhas ACHADO da resposta (markdown ignorado), com onde, mostra e certo."""
+    """As linhas ACHADO da resposta (markdown ignorado), com onde, mostra, certo e por quê.
+    Vários ACHADO na mesma linha viram linhas separadas (e o aviso 'varios_na_linha')."""
     saida = []
     for linha in _limpa(resposta).splitlines():
-        m = re.search(r"(?<![a-z])" + _ROTULO + r"\s*[:\-]\s*([^|]*)", linha)
-        if m:
-            saida.append({"linha": linha.strip(), "onde": m.group(1).strip(),
-                          "mostra": _campo(linha, _MOSTRA), "certo": _campo(linha, _CERTO)})
+        pedacos = re.split(r"(?<![a-z])(?=" + _ROTULO + r"\s*[:\-])", linha)
+        rotulados = [p for p in pedacos if re.match(_ROTULO + r"\s*[:\-]", p.strip())]
+        for p in rotulados:
+            m = re.match(r"\s*" + _ROTULO + r"\s*[:\-]\s*([^|]*)", p)
+            saida.append({"linha": p.strip(), "onde": m.group(1).strip(),
+                          "mostra": _campo(p, _MOSTRA), "certo": _campo(p, _CERTO),
+                          "porque": _campo(p, r"(?:por que|why|por que)"),
+                          "varios_na_linha": len(rotulados) > 1})
     return saida
 
 
@@ -72,20 +80,25 @@ def _tem(txt: str, termos) -> bool:
 
 
 def _casa(erro: dict, l: dict) -> bool:
-    """A linha fala deste erro? Pelo valor apontado no painel ou pelo lugar."""
+    """A linha aponta ESTE erro? Só pelo campo mostra (o lugar só confirma o caminho alternativo)."""
     if "mostra_digitos" in erro:
         pelo_valor = erro["mostra_digitos"] in re.sub(r"\D", "", l["mostra"])
     else:
         pelo_valor = any(abs(v - x) < 1e-6 for v in _numeros(l["mostra"]) for x in erro["mostra"])
-    return pelo_valor or _tem(l["onde"], erro["onde"])
+    alt = "mostra_alt" in erro and _tem(l["mostra"], erro["mostra_alt"]) and _tem(l["onde"], erro["onde"])
+    return pelo_valor or alt
 
 
 def _conta(erro: dict, l: dict) -> bool:
-    """A linha prova o erro? Cópia (certo igual a mostra) nunca prova."""
-    if l["certo"] and l["certo"] == l["mostra"]:
+    """A linha prova o erro? Cópia e 'por quê' dizendo que está certo nunca provam."""
+    if l["porque"] and re.search(_OK, l["porque"]) and not re.search(r"(?<![a-z])(nao|not|no|nem)\s", l["porque"]):
         return False
+    mostra = _numeros(l["mostra"])
+    certo = _numeros(l["certo"])
+    if certo and any(abs(certo[0] - v) < 1e-6 for v in mostra):
+        return False                                    # cópia do painel
     if "certo" in erro:
-        return any(abs(v - x) < 1e-6 for v in _numeros(l["certo"]) for x in erro["certo"])
+        return bool(certo) and any(abs(certo[0] - x) < 1e-6 for x in erro["certo"])
     if "cor_na_linha" in erro:
         return _tem(l["linha"], erro["cor_na_linha"])
     return True
@@ -100,6 +113,7 @@ def conferir(resposta: str, gabarito: Path = GABARITO) -> dict:
                 "alarmes_falsos": [], "nota": f"0/{total}", "aprovado": False,
                 "motivo": "nenhuma linha 'ACHADO: … | mostra: … | certo: …'; use o pedido 3 de kit/pedidos-prontos.md"}
     achados, falsos = set(), []
+    varios = any(l["varios_na_linha"] for l in linhas)
     for l in linhas:
         casou = False
         for erro in g["erros"]:
@@ -115,5 +129,7 @@ def conferir(resposta: str, gabarito: Path = GABARITO) -> dict:
         "achados": ordem, "faltou": faltou, "alarmes_falsos": falsos,
         "nota": f"{len(ordem)}/{total}",
         "aprovado": len(ordem) == total and not falsos,
-        "motivo": f"{len(falsos)} alarme(s) falso(s): o agente apontou como erro um valor que está certo" if falsos else "",
+        "motivo": "; ".join(x for x in [
+            f"{len(falsos)} alarme(s) falso(s): o agente apontou como erro um valor que está certo" if falsos else "",
+            "havia mais de um ACHADO na mesma linha: peça uma linha por problema" if varios else ""] if x),
     }

@@ -1,6 +1,6 @@
 {
   "painel": "painel-vendas.html",
-  "como_conta": "Uma linha ACHADO conta para um erro quando aponta o valor errado do painel (qualquer número do campo mostra) ou fala do lugar certo (campo onde). Erro de conta (ticket, conversão, total) exige o valor certo em qualquer número do campo certo. Os outros três não exigem o campo certo; a meta exige a cor na linha. Linha com certo igual a mostra não conta. Alarme falso = linha que não casa com nenhum erro.",
+  "como_conta": "Uma linha ACHADO conta para um erro só pelo campo mostra: ele tem de trazer o valor errado plantado (310, 30%, 116.000, 105%, 1.284…, 40), ou, na meta, a cor vermelha e, nos clientes, o texto cortado, junto do lugar certo no campo onde. Erro de conta exige o valor certo no COMEÇO do campo certo. Não conta: certo com o mesmo número do mostra (cópia) e 'por quê' dizendo que está certo/normal. Linha que não aponta um erro plantado é alarme falso; com alarme falso, reprova.",
   "erros": [
     {
       "id": "ticket",
@@ -71,6 +71,11 @@
         "green",
         "cor ",
         "color"
+      ],
+      "mostra_alt": [
+        "vermelh",
+        "red",
+        "rojo"
       ]
     },
     {
@@ -82,6 +87,13 @@
         "customer",
         "comprador",
         "buyer"
+      ],
+      "mostra_alt": [
+        "cortad",
+        "truncad",
+        "truncat",
+        "cut off",
+        "cortado"
       ]
     },
     {

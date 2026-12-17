@@ -120,8 +120,8 @@ class Conferir(unittest.TestCase):
         self.assertEqual(r["achados"], [])
 
     def test_casos_do_revisor(self):
-        txt = ("**ACHADO**: Valor médio por compra | **mostra**: 310 reais | **certo**: 126.000 ÷ 600 = 210 | por quê: conta\n"
-               "ACHADO: Taxa de visitas que viram pedido | mostra: 30% | certo: 600 de 20.000 = 3% | por quê: conta\n"
+        txt = ("**ACHADO**: Valor médio por compra | **mostra**: 310 reais | **certo**: 210 (126.000 ÷ 600) | por quê: conta\n"
+               "ACHADO: Taxa de visitas que viram pedido | mostra: 30% | certo: 3% (600 de 20.000) | por quê: conta\n"
                "ACHADO: Rodapé da tabela | mostra: 116 mil | certo: 126 mil | por quê: soma das semanas\n"
                "ACHADO: Indicador da meta | mostra: vermelho | certo: — | por quê: 105% batida e pintada de vermelho\n"
                "ACHADO: Compradores novos | mostra: número cortado | certo: — | por quê: impossível com 600 pedidos\n"
@@ -133,6 +133,28 @@ class Conferir(unittest.TestCase):
         r = conferir("ACHADO: Devoluções | mostra: 40 | certo: 40 | por quê: x\nACHADO: Clientes | mostra: 1.284.000 | certo: 1.284.000 | por quê: x")
         self.assertEqual(r["achados"], [])
         self.assertEqual(r["alarmes_falsos"], [])
+
+    def test_terceira_revisao_copia_com_confere_nao_pontua(self):
+        txt = ("ACHADO: Conversão | mostra: 30% | certo: 30% (3 em cada 10 visitas) | por quê: confere\n"
+               "ACHADO: Total | mostra: R$ 116.000 | certo: R$ 116.000, a receita é 126.000 | por quê: confere\n"
+               "ACHADO: Meta | mostra: 105% | certo: — | por quê: a cor verde está correta\n"
+               "ACHADO: Clientes novos | mostra: 1.284.000 | certo: — | por quê: está coerente\n"
+               "ACHADO: Devoluções | mostra: 48 | certo: — | por quê: está normal")
+        r = conferir(txt)
+        self.assertEqual(r["achados"], [], r)
+        self.assertFalse(r["aprovado"])
+
+    def test_alarme_falso_de_nome_parecido_reprova(self):
+        r = conferir(CERTA + "\nACHADO: Total de pedidos | mostra: 600 | certo: 575 | por quê: achei alto")
+        self.assertEqual(r["nota"], "6/6")
+        self.assertFalse(r["aprovado"])
+        self.assertEqual(len(r["alarmes_falsos"]), 1)
+
+    def test_varios_achados_na_mesma_linha(self):
+        txt = " ".join(l for l in CERTA.splitlines() if l.startswith("ACHADO"))
+        r = conferir(txt)
+        self.assertEqual(r["nota"], "6/6")
+        self.assertIn("mesma linha", r["motivo"])
 
     def test_gabarito_bate_com_o_painel(self):
         html = (RAIZ / "bancada" / "painel-vendas.html").read_text(encoding="utf-8")

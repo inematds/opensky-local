@@ -33,7 +33,7 @@ Leia o repositório https://github.com/inematds/opensky-local (o README e a past
 | # | Passo | Comando / o que acontece | Quem |
 |---|---|---|---|
 | 1 | Baixar o kit | `git clone https://github.com/inematds/opensky-local && cd opensky-local` | 🤖 |
-| 2 | Testar o kit | `python3 -m unittest discover -s tests -t .` → `Ran 23 tests … OK` | ⚙️ |
+| 2 | Testar o kit | `python3 -m unittest discover -s tests -t .` → `Ran 26 tests … OK` | ⚙️ |
 | 3 | Escolher a conexão | `python3 -m kit escolher --privado` (ou `--chatgpt`, `--tela-ao-vivo`, `--ram 8`) | ⚙️ |
 | 4 | Instalar o OpenSky (e o Ollama, se local) | passo a passo em [kit/instalar.md](kit/instalar.md); conferir o SHA256 | 🧠 + 🤖 |
 | 5 | Primeiro teste sem IA | na barra do OpenSky: `label Olá`, `Role para baixo` | 🧠 |
@@ -57,7 +57,7 @@ Leia o repositório https://github.com/inematds/opensky-local (o README e a past
 |---|---|
 | `kit/rota.py` | Diz se um pedido roda como comando local (sem IA, sem print) ou vai para a IA de visão; aceita português, inglês e espanhol; avisa pedido com dinheiro, envio ou exclusão. |
 | `kit/escolher.py` | Recomenda Ollama, ChatGPT pela assinatura ou Gemini Live pelo que você precisa, com o que sai do PC e o número medido. |
-| `kit/conferir.py` | Dá a nota da resposta do agente na bancada. O pedido pede uma linha `ACHADO: onde \| mostra: valor \| certo: valor \| por quê` por problema; o conferidor compara os VALORES com o gabarito (6 erros plantados) e conta os alarmes falsos. Aceita formato de número BR, EN e ES. |
+| `kit/conferir.py` | Dá a nota da resposta do agente na bancada. O pedido pede uma linha `ACHADO: onde \| mostra: valor \| certo: valor \| por quê` por problema; o conferidor compara os VALORES com o gabarito (6 erros plantados): o campo mostra tem de trazer o valor errado e o campo certo começar pelo valor certo; cópia e \"por quê\" dizendo que está certo não contam; alarme falso reprova. Aceita formato de número BR, EN e ES. |
 | `bancada/painel-vendas.html` + `gabarito.json` | Painel de vendas fictício com ticket médio, conversão e total errados, cor trocada, número impossível cortado e salto de devoluções. |
 | `bancada/monitor.html` | Monitor de servidor que muda a cada segundo, com botão "Simular incidente" (temperatura passa de 80 °C). |
 | `kit/pedidos-prontos.md` | Seis pedidos para testar o OpenSky (PT, com EN e ES). |
@@ -74,13 +74,13 @@ python3 -m kit conferir resposta.txt        # sai 0 com 6/6, 1 abaixo disso
 python3 -m kit bancada                       # caminho das páginas de teste
 ```
 
-### Testes (23)
+### Testes (26)
 
 `python3 -m unittest discover -s tests -t .` cobre: comandos locais em PT/EN/ES, pedidos que precisam de visão,
 aviso da prévia por número, aviso de pedido de risco, entrada vazia, a conta do resumo, a escolha que nunca devolve
 nuvem no modo privado, o aviso do Gemini Live, a recusa com pouca memória, a nota 6/6 da resposta certa em PT, EN e ES
 (com números escritos de vários jeitos), o valor certo errado que não conta, o alarme falso que reprova, o texto livre
-que não é avaliado, a cópia dos valores sem o certo, o gabarito batendo com o painel e as duas saídas da linha de comando.
+que não é avaliado, a cópia dos valores sem o certo, a cópia com "confere", o alarme falso de nome parecido, vários ACHADO na mesma linha, o gabarito batendo com o painel e as duas saídas da linha de comando.
 
 ## Baseado em
 

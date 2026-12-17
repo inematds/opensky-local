@@ -36,12 +36,13 @@ O certo: a rolagem acontece na hora (comando local) e só a pergunta do título 
 Com `bancada/painel-vendas.html` na tela:
 
 ```text
-Confira este painel como um revisor de dados. Ache cada número que não bate com a conta, cada total errado, cada tendência estranha e cada defeito visual. Escreva cada achado como um rótulo na tela, perto do número. Na resposta, ponha UMA LINHA por problema, exatamente assim: ACHADO: <onde> | mostra: <valor que está no painel> | certo: <valor certo, ou — se não houver conta> | por quê: <motivo curto>
+Confira este painel como um revisor de dados. Ache cada número que não bate com a conta, cada total errado, cada tendência estranha e cada defeito visual. Escreva cada achado como um rótulo na tela, perto do número. Na resposta, ponha UMA LINHA por problema, exatamente assim: ACHADO: <onde> | mostra: <valor que está no painel> | certo: <valor certo primeiro, ou — se não houver conta> | por quê: <motivo curto>
 ```
 
 Copie as linhas ACHADO da resposta para `resposta.txt` e rode `python3 -m kit conferir resposta.txt`. O conferidor
-compara os valores com o gabarito: conta o erro quando a linha aponta o valor errado do painel e traz o valor certo, e
-conta como alarme falso a linha que aponta um valor que está certo. O painel tem 6 erros plantados; abaixo de 6/6, ou com
+compara os valores com o gabarito: conta o erro quando o campo mostra traz o valor errado do painel e o campo certo
+começa pelo valor certo; não conta cópia (certo igual ao mostra) nem "por quê" dizendo que está certo; e conta como
+alarme falso a linha que aponta um valor que está certo. O painel tem 6 erros plantados; abaixo de 6/6, ou com
 alarme falso, o agente não está pronto para conferir os seus números sozinho.
 
 ## 4. Ele acompanha uma tela que muda?
@@ -81,7 +82,7 @@ Scroll down once. Then, without taking a screenshot for the scroll, tell me the 
 ```
 
 ```text
-Review this dashboard as a data checker. Find every number that does not match its math, every wrong total, every odd trend and every visual defect. Write each finding as a label on screen next to the number. In your answer, put ONE LINE per problem, exactly like this: FINDING: <where> | shows: <value on the dashboard> | correct: <correct value, or — if there is no math> | why: <short reason>
+Review this dashboard as a data checker. Find every number that does not match its math, every wrong total, every odd trend and every visual defect. Write each finding as a label on screen next to the number. In your answer, put ONE LINE per problem, exactly like this: FINDING: <where> | shows: <value on the dashboard> | correct: <correct value first, or — if there is no math> | why: <short reason>
 ```
 
 ```text
@@ -95,7 +96,7 @@ Desplázate hacia abajo una vez. Después, sin tomar captura para el desplazamie
 ```
 
 ```text
-Revisa este panel como un revisor de datos. Encuentra cada número que no cuadra con la cuenta, cada total equivocado, cada tendencia extraña y cada defecto visual. Escribe cada hallazgo como una etiqueta en la pantalla, junto al número. En tu respuesta, pon UNA LÍNEA por problema, exactamente así: HALLAZGO: <dónde> | muestra: <valor en el panel> | correcto: <valor correcto, o — si no hay cuenta> | por qué: <motivo corto>
+Revisa este panel como un revisor de datos. Encuentra cada número que no cuadra con la cuenta, cada total equivocado, cada tendencia extraña y cada defecto visual. Escribe cada hallazgo como una etiqueta en la pantalla, junto al número. En tu respuesta, pon UNA LÍNEA por problema, exactamente así: HALLAZGO: <dónde> | muestra: <valor en el panel> | correcto: <valor correcto primero, o — si no hay cuenta> | por qué: <motivo corto>
 ```
 
 ```text

@@ -568,23 +568,23 @@
 
 <section id="precisa"><div class="wrap">
 <p class="kicker">Before you install</p>
-<h2>What you need and what the kit doesn’t promise</h2>
-<p class="sub"><strong>We didn’t test OpenSky here:</strong> our machine runs Linux on an ARM processor. The app is available for Windows, Macs with Apple silicon, and x64 Linux. We tested the kit and used the results from the official test, which ran on a Mac.</p>
+<h2>What you need and what the kit can’t promise</h2>
+<p class="sub"><strong>We didn’t test OpenSky ourselves:</strong> Our computer runs Linux on an ARM processor. The app is available for Windows, Apple silicon Macs, and standard Linux (x64). We tested the kit and included the results from the official test, which ran on a Mac.</p>
 <div class="duas">
 <div class="bloco">
-<h3>You’ll need</h3>
+<h3>What you need</h3>
 <ul class="lista sim">
-<li><div><strong>Windows 10 or 11, a Mac with Apple silicon, or a 64-bit Linux PC (x64).</strong><span>You’ll find the right file on the project’s releases page.</span></div></li>
-<li><div><strong>To run AI on your computer: Ollama.</strong><span>Ollama is a free program that runs AI models on your computer. The recommended model has 2 billion parameters, which makes it one of the smaller models.</span></div></li>
-<li><div><strong>For the kit: Python 3.</strong><span>The kit is written in Python. On December 17, 2026, it passed 23 out of 23 tests on Linux with Python 3.12.</span></div></li>
+<li><div><strong>Windows 10 or 11, a Mac with an Apple chip, or standard 64-bit Linux.</strong><span>You’ll find the right file on the project’s releases page.</span></div></li>
+<li><div><strong>Ollama to run AI on your computer.</strong><span>Ollama is a free program that runs AI models on your computer. The recommended model has 2 billion parameters, which makes it a small model.</span></div></li>
+<li><div><strong>Python 3 to run the kit.</strong><span>The kit is written in Python. It passed 23 of 26 tests on Linux with Python 3.12 on December 17, 2026.</span></div></li>
 </ul>
 </div>
 <div class="bloco">
-<h3>What the kit doesn’t promise</h3>
+<h3>What the kit can’t promise</h3>
 <ul class="lista">
-<li><div><strong>To install OpenSky for you.</strong><span>The prompt below asks your AI to guide you through installation and get your approval at each step.</span></div></li>
-<li><div><strong>That the agent will always get it right.</strong><span>The test dashboard shows the score. The official test scored 7 out of 7 using 7 images from a single app.</span></div></li>
-<li><div><strong>That everything will stay the same.</strong><span>OpenSky releases a new version almost every day. Review the permissions with each update.</span></div></li>
+<li><div><strong>Installing OpenSky for you.</strong><span>The prompt below asks your AI to guide you through installation and get your approval at each step.</span></div></li>
+<li><div><strong>That the agent always gets it right.</strong><span>The test tool shows the score on a dashboard. The official test scored 7 out of 7 using 7 images from a single app.</span></div></li>
+<li><div><strong>That everything stays the same.</strong><span>OpenSky releases a new version almost every day. Review the permissions with each update.</span></div></li>
 </ul>
 </div>
 </div>
@@ -630,14 +630,14 @@
 
 <section id="prova"><div class="wrap">
 <p class="kicker">Measured</p>
-<h2>The numbers from the official test and the kit</h2>
+<h2>Results from the official test and the kit</h2>
 <div class="numeros">
-<div class="numero"><b>369 ms</b><span>from the end of “Scroll down” to the scroll request. Whisper was already loaded, and no screenshot was taken (309 ms on the repeat run). The test used an M3 Max Mac with 48 GB of memory.</span></div>
-<div class="numero"><b>7 out of 7</b><span>buttons found by the 2B Qwen3-VL model in Ollama, with a median time of 1.14 seconds per button. The 4B Gemma 3 model found 1 out of 7. All 7 images came from the same app.</span></div>
-<div class="numero"><b>7.7 ms</b><span>to show a label on screen without AI (20 attempts, measured before the screen refreshed).</span></div>
-<div class="numero"><b>23 out of 23</b><span>kit tests passed on December 17, 2026. They covered how prompts are handled in 3 languages, how the connection is chosen, and how the test score is calculated. The score compares each reported value with the expected value and counts false alarms.</span></div>
+<div class="numero"><b>369 ms</b><span>from the end of the spoken command "Scroll down" to the scroll request. Whisper was already loaded, and no screenshot was taken. The repeat took 309 ms. Tested on a Mac with an M3 Max and 48 GB of memory.</span></div>
+<div class="numero"><b>7 out of 7</b><span>buttons found by the 2B Qwen3-VL model in Ollama, with a median of 1.14 s per button. The 4B Gemma 3 model found 1 out of 7. All 7 images came from the same app.</span></div>
+<div class="numero"><b>7.7 ms</b><span>to show a label on the screen without AI (20 attempts, measured before the screen refreshed).</span></div>
+<div class="numero"><b>26 out of 26</b><span>kit tests passed on December 17, 2026. They checked how prompts are handled in 3 languages, how the connection is chosen, and how the benchmark calculates its score. The benchmark checks each reported value against the expected answer and counts false alarms.</span></div>
 </div>
-<p class="sub" style="font-size:.93rem">Sources: <a href="https://github.com/saadkamal/opensky/blob/main/docs/latency.md" target="_blank" rel="noopener">docs/latency.md</a> and the <a href="https://github.com/saadkamal/opensky" target="_blank" rel="noopener">official repository README</a> (version 0.8.0, checked on December 17, 2026). The sources list the test machine and include the raw logs. Kit tests are in the tests folder. The image at the top is a frame from the official OpenSky demo (MIT). The recipe image in that frame comes from <a href="https://mixkit.co/license/#videoFree" target="_blank" rel="noopener">Mixkit</a> under its free license.</p>
+<p class="sub" style="font-size:.93rem">Sources: <a href="https://github.com/saadkamal/opensky/blob/main/docs/latency.md" target="_blank" rel="noopener">docs/latency.md</a> and the <a href="https://github.com/saadkamal/opensky" target="_blank" rel="noopener">official repository README</a> (version 0.8.0, checked on December 17, 2026). Both sources are in the repository, along with the test machine details and raw logs. Kit tests are in the tests folder. The image at the top is a frame from the official OpenSky demo (MIT). The recipe image in that frame comes from <a href="https://mixkit.co/license/#videoFree" target="_blank" rel="noopener">Mixkit</a> under its free license.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">

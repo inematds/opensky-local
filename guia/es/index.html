@@ -569,22 +569,22 @@
 <section id="precisa"><div class="wrap">
 <p class="kicker">Antes de instalar</p>
 <h2>Qué necesitas y qué no promete el kit</h2>
-<p class="sub"><strong>No probamos OpenSky aquí:</strong> nuestra computadora usa Linux con un procesador ARM. La aplicación está disponible para Windows, Mac con Apple Silicon y Linux estándar (x64). Probamos el kit y citamos los resultados de la prueba oficial, que se hizo en una Mac.</p>
+<p class="sub"><strong>No probamos OpenSky aquí:</strong> nuestro equipo usa Linux con un procesador ARM. La aplicación está disponible para Windows, Mac con Apple Silicon y Linux (x64). Probamos el kit y citamos las cifras de la prueba oficial, que se hizo en una Mac.</p>
 <div class="duas">
 <div class="bloco">
 <h3>Necesitas</h3>
 <ul class="lista sim">
-<li><div><strong>Windows 10 u 11, una Mac con chip Apple o Linux estándar de 64 bits.</strong><span>Encuentras el archivo adecuado en la página de versiones del proyecto.</span></div></li>
-<li><div><strong>Para usar la IA en tu computadora: Ollama.</strong><span>Ollama es un programa gratuito que ejecuta modelos de IA en tu computadora. El modelo recomendado tiene 2 mil millones de parámetros y es de los más pequeños.</span></div></li>
-<li><div><strong>Para el kit: Python 3.</strong><span>El kit está escrito en Python. El 17 de diciembre de 2026, pasó 23 de 23 pruebas en Linux con Python 3.12.</span></div></li>
+<li><div><strong>Windows 10 u 11, Mac con chip Apple o Linux de 64 bits (x64).</strong><span>El archivo que necesitas está en la página de versiones del proyecto.</span></div></li>
+<li><div><strong>Ollama para usar la IA en tu PC.</strong><span>Ollama es un programa gratis que ejecuta modelos de IA en tu computadora. El modelo recomendado es de los pequeños: tiene 2 mil millones de parámetros.</span></div></li>
+<li><div><strong>Python 3 para usar el kit.</strong><span>Python es el lenguaje en el que se escribió el kit. El 17 de diciembre de 2026, el kit pasó 23 de 26 pruebas en Linux con Python 3.12.</span></div></li>
 </ul>
 </div>
 <div class="bloco">
 <h3>El kit no promete</h3>
 <ul class="lista">
 <li><div><strong>Instalar OpenSky por ti.</strong><span>Con la instrucción de abajo, tu IA te guía durante la instalación y te pide permiso en cada paso.</span></div></li>
-<li><div><strong>Que el agente acierte siempre.</strong><span>El kit muestra el puntaje en un panel de pruebas. El resultado de 7 de 7 en la prueba oficial se obtuvo con 7 imágenes de una sola aplicación.</span></div></li>
-<li><div><strong>Que todo siga igual.</strong><span>Sale una versión nueva de OpenSky casi todos los días. Vuelve a revisar los permisos con cada actualización.</span></div></li>
+<li><div><strong>Que el agente acierte siempre.</strong><span>El kit muestra el puntaje en un panel de pruebas. El 7 de 7 de la prueba oficial se obtuvo con 7 imágenes de una sola aplicación.</span></div></li>
+<li><div><strong>Que todo siga igual.</strong><span>Sale una versión nueva de OpenSky casi todos los días. Revisa los permisos con cada actualización.</span></div></li>
 </ul>
 </div>
 </div>
@@ -632,12 +632,12 @@
 <p class="kicker">Medido</p>
 <h2>Los números de la prueba oficial y del kit</h2>
 <div class="numeros">
-<div class="numero"><b>369 ms</b><span>desde que terminas de decir "Desplázate hacia abajo" hasta que se envía la instrucción. Whisper ya estaba cargado y no se tomó una captura de pantalla (309 ms al repetir la prueba). Se usó una Mac M3 Max de 48 GB.</span></div>
+<div class="numero"><b>369 ms</b><span>desde que se termina de decir «Desplázate hacia abajo» hasta que se envía la instrucción para desplazar la pantalla. Whisper ya estaba cargado y la prueba se hizo sin captura de pantalla (309 ms al repetirla). Mac M3 Max de 48 GB.</span></div>
 <div class="numero"><b>7 de 7</b><span>botones encontrados por Qwen3-VL de 2B en Ollama, en 1,14 s por botón (mediana). Gemma 3 de 4B encontró 1 de 7. Las 7 imágenes son de una sola aplicación.</span></div>
-<div class="numero"><b>7,7 ms</b><span>para mostrar una etiqueta en pantalla sin IA (20 intentos, medidos antes de que se actualizara la pantalla).</span></div>
-<div class="numero"><b>23 de 23</b><span>pruebas del kit superadas el 17 de diciembre de 2026. Se probó cómo se procesan las instrucciones en 3 idiomas, cómo se elige la conexión y cómo se calcula el puntaje. Para calcularlo, se compara cada valor detectado con la respuesta correcta y se cuentan las falsas alarmas.</span></div>
+<div class="numero"><b>7,7 ms</b><span>para mostrar una etiqueta en pantalla, sin IA (20 intentos, antes de que se actualizara la pantalla).</span></div>
+<div class="numero"><b>26 de 26</b><span>pruebas del kit superadas el 17 de diciembre de 2026. Se probó cómo se procesan las instrucciones en 3 idiomas, cómo se elige la conexión y cómo se calcula el puntaje. Para calcularlo, se compara cada valor detectado con el valor esperado y se cuentan las falsas alarmas.</span></div>
 </div>
-<p class="sub" style="font-size:.93rem">Fuentes: <a href="https://github.com/saadkamal/opensky/blob/main/docs/latency.md" target="_blank" rel="noopener">docs/latency.md</a> y <a href="https://github.com/saadkamal/opensky" target="_blank" rel="noopener">README del repositorio oficial</a> (versión 0.8.0, consultados el 17 de diciembre de 2026). Ahí puedes ver qué equipo se usó y consultar los registros originales. Las pruebas del kit están en la carpeta tests. La imagen de arriba es un fotograma de la demostración oficial de OpenSky (MIT). La imagen de la receta que aparece en el fotograma viene de <a href="https://mixkit.co/license/#videoFree" target="_blank" rel="noopener">Mixkit</a> y se usa bajo su licencia gratuita.</p>
+<p class="sub" style="font-size:.93rem">Fuentes: <a href="https://github.com/saadkamal/opensky/blob/main/docs/latency.md" target="_blank" rel="noopener">docs/latency.md</a> y <a href="https://github.com/saadkamal/opensky" target="_blank" rel="noopener">README del repositorio oficial</a> (versión 0.8.0, consultadas el 17 de diciembre de 2026). Ahí se describe el equipo y se pueden consultar los registros sin procesar. Las pruebas del kit están en la carpeta tests. La imagen de arriba es un fotograma de la demostración oficial de OpenSky (MIT). La imagen de la receta que aparece ahí viene de <a href="https://mixkit.co/license/#videoFree" target="_blank" rel="noopener">Mixkit</a> y se usa bajo su licencia gratuita.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">

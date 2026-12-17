@@ -18,7 +18,7 @@ você fala/digita ──► OpenSky ──► comando conhecido? ── sim ─�
 
 - Windows 10/11 x64, Mac Apple Silicon ou Linux x64 com área de trabalho. Python 3 para o kit.
 - Custo: zero (OpenSky MIT, Ollama e Whisper grátis). Nuvem é opcional.
-- Testado: o kit em Linux com Python 3.12 (17/12/2026, 23 testes). O OpenSky NÃO foi testado por nós (máquina ARM).
+- Testado: o kit em Linux com Python 3.12 (17/12/2026, 26 testes). O OpenSky NÃO foi testado por nós (máquina ARM).
 
 ## 3. Árvore final
 
@@ -36,7 +36,7 @@ opensky-local/
 │   ├── painel-vendas.html painel com 6 erros plantados
 │   ├── gabarito.json      os 6 erros e as palavras que provam cada achado
 │   └── monitor.html       tela que muda, com "Simular incidente"
-└── tests/test_kit.py      23 testes
+└── tests/test_kit.py      26 testes
 ```
 
 ## 4. Passos
@@ -44,7 +44,7 @@ opensky-local/
 ### Passo 1 — o kit (🤖)
 - Objetivo: ter a pasta e os testes passando.
 - Comando: `git clone https://github.com/inematds/opensky-local && cd opensky-local && python3 -m unittest discover -s tests -t .`
-- Pronto quando: `Ran 23 tests … OK`.
+- Pronto quando: `Ran 26 tests … OK`.
 
 ### Passo 2 — escolher a conexão (⚙️)
 - `python3 -m kit escolher --privado --ram 16`
