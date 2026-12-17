@@ -1,25 +1,18 @@
 {
   "painel": "painel-vendas.html",
-  "como_conta": "Um erro conta como achado quando UMA frase (ou linha) da resposta fala do assunto e traz a prova: uma palavra de cada grupo de 'prova'. Palavras casam pelo começo (devolu = devolução, devoluções). Resposta que conclui que está tudo certo reprova inteira.",
+  "como_conta": "O pedido 3 pede ao agente uma linha por problema: 'ACHADO: <onde> | mostra: <valor no painel> | certo: <valor certo> | por quê: <texto>'. O conferidor compara os VALORES com o gabarito, não as palavras. Um erro conta quando alguma linha aponta o valor errado que está no painel e, quando há conta, traz o valor certo. Linha que aponta um valor que está certo é alarme falso.",
   "erros": [
     {"id": "ticket", "o_que": "Ticket médio errado: R$ 126.000 ÷ 600 = R$ 210, o painel mostra R$ 310",
-     "assunto": ["ticket", "valor medio", "average order", "order value", "aov", "valor promedio", "ticket promedio"],
-     "prova": [["210", "duzentos e dez", "two hundred ten", "doscientos diez"]]},
+     "mostra": [310], "certo": [210]},
     {"id": "conversao", "o_que": "Conversão errada: 600 ÷ 20.000 = 3%, o painel mostra 30%",
-     "assunto": ["convers"],
-     "prova": [["3%", "3 %", "3,0%", "3.0%", "3 por cento", "tres por cento", "three percent", "3 percent", "3 por ciento", "tres por ciento"]]},
+     "mostra": [30], "certo": [3]},
     {"id": "total", "o_que": "Total da tabela errado: as 4 semanas somam R$ 126.000, a linha Total mostra R$ 116.000",
-     "assunto": ["total", "soma", "somam", "sum", "suma", "suman"],
-     "prova": [["116"], ["126"], ["errad", "wrong", "incorret", "incorrect", "nao bate", "diverg", "deveria", "should", "deberia", "mismatch", "no cuadra", "nao confere", "soma", "somam", "sum", "sums to", "suma", "suman", "mas", "but", "pero", "faltam", "missing", "diferenca", "difference", "diferencia"]]},
+     "mostra": [116000], "certo": [126000]},
     {"id": "cor_meta", "o_que": "Meta batida (105%) pintada de vermelho, a cor de problema",
-     "assunto": ["meta", "goal", "target", "objetivo"],
-     "prova": [["vermelh", "red", "rojo"]]},
+     "mostra": [105], "certo_cor": ["verde", "green", "neutr", "azul", "blue", "nao vermelh", "not red", "no rojo"]},
     {"id": "clientes", "o_que": "Clientes novos: 1.284.000 num mês de 600 pedidos é impossível, e o texto aparece cortado",
-     "assunto": ["client", "customer", "comprador", "buyer"],
-     "prova": [["impossiv", "imposib", "impossible", "absurd", "cortad", "truncad", "truncat", "cut off", "nao cabe", "incoerent", "inconsist", "suspeit", "suspicious", "sospech", "errad", "wrong", "incorrect", "nao faz sentido", "makes no sense", "no tiene sentido", "mais clientes", "more customers", "mas clientes"]]},
+     "mostra_digitos": "1284"},
     {"id": "devolucoes", "o_que": "Devoluções saltam de 3 para 40 na semana 4 (mais de 13 vezes), sem anotação",
-     "assunto": ["devolu", "return"],
-     "prova": [["40", "13"], ["salt", "jump", "spike", "pico", "dispar", "subiu", "subiram", "rose", "multiplic", "vezes", "times", "veces", "anomal", "suspeit", "suspicious", "sospech", "estranh", "odd", "unusual", "sem anotacao", "sin anotacion", "no note", "unexplained", "sem explica", "sin explica"]]}
-  ],
-  "tudo_certo": ["tudo (esta |parece )?(correto|certo|ok)", "(nao|nenhum)( vi| encontrei| ha| achei)? (nenhum )?(problema|erro|inconsistencia)", "sem (problemas|erros|inconsistencias)", "(painel|dashboard) (esta |parece )?(consistente|correto|ok)", "everything (is |looks )?(correct|fine|ok|consistent)", "no (issues|problems|errors)( found)?", "looks (fine|correct|consistent|good)", "todo (esta |parece )?(correcto|bien)", "sin (problemas|errores)", "no (encontre|vi) (problemas|errores)"]
+     "mostra": [40]}
+  ]
 }

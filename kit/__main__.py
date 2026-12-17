@@ -46,13 +46,14 @@ def _escolher(a):
 
 def _conferir(a):
     r = conferir(Path(a.resposta).read_text(encoding="utf-8"))
-    print(f"Nota: {r['nota']} erros achados ({', '.join(r['achados']) or 'nenhum'})")
+    print(f"Nota: {r['nota']} erros plantados achados" + (f" ({', '.join(r['achados'])})" if r["achados"] else ""))
     if r.get("motivo"):
         print(f"  {r['motivo']}")
+    for f in r.get("alarmes_falsos", []):
+        print(f"  alarme falso: {f}")
     for f in r["faltou"]:
         print(f"  faltou: {f['o_que']}")
-    print("APROVADO (leia a resposta também: a régua é mecânica)" if r["aprovado"]
-          else "REPROVADO: o agente não achou todos os erros plantados")
+    print("APROVADO" if r["aprovado"] else "REPROVADO")
     return 0 if r["aprovado"] else 1
 
 

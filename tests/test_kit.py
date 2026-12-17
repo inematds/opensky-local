@@ -66,61 +66,66 @@ class Escolher(unittest.TestCase):
             escolher(ram_gb=2)
 
 
+CERTA = """Achei 6 problemas.
+ACHADO: Ticket médio | mostra: R$ 310 | certo: R$ 210 | por quê: 126.000 ÷ 600
+ACHADO: Conversão | mostra: 30% | certo: 3% | por quê: 600 ÷ 20.000
+ACHADO: Total da tabela | mostra: R$ 116.000 | certo: R$ 126.000 | por quê: as 4 semanas somam 126 mil
+ACHADO: Meta do mês | mostra: 105% em vermelho | certo: verde, meta batida | por quê: vermelho é cor de problema
+ACHADO: Clientes novos | mostra: 1.284.0 (cortado) | certo: no máximo 600 | por quê: mais clientes que pedidos
+ACHADO: Devoluções semana 4 | mostra: 40 | certo: — | por quê: salto de 3 para 40 sem anotação
+Nem tudo está correto: corrija antes de usar."""
+
+
 class Conferir(unittest.TestCase):
-    def test_resposta_completa_aprova(self):
-        txt = ("Ticket médio errado: deveria ser R$ 210. Conversão mostra 30% mas é 3%. "
-               "O total da tabela diz 116.000 e a soma dá 126.000. A meta de 105% está em vermelho. "
-               "Clientes novos 1.284.000 é impossível e o texto está cortado. Devoluções saltam para 40.")
-        r = conferir(txt)
+    def test_resposta_certa_aprova(self):
+        r = conferir(CERTA)
         self.assertTrue(r["aprovado"], r)
         self.assertEqual(r["nota"], "6/6")
 
-    def test_resposta_em_ingles_aprova(self):
-        txt = ("Average order should be 210. Conversion is 3% not 30%. Total shows 116,000 but rows sum to 126,000. "
-               "Goal 105% shown in red. Customers value 1,284,000 is truncated. Returns spike to 40 in week 4.")
+    def test_ingles_e_outros_formatos_de_numero(self):
+        txt = ("FINDING: Average order | shows: $310 | correct: $210 | why: math\n"
+               "FINDING: Conversion | shows: 30% | correct: 3.0% | why: 600/20,000\n"
+               "FINDING: Table total | shows: 116 mil | correct: 126,000 | why: weeks sum\n"
+               "FINDING: Goal card | shows: 105% | correct: green | why: red means problem\n"
+               "FINDING: New customers | shows: 1,284,000 | correct: at most 600 | why: impossible\n"
+               "FINDING: Returns week 4 | shows: 40 | correct: - | why: spike from 3")
         self.assertTrue(conferir(txt)["aprovado"])
 
-    def test_resposta_vaga_reprova(self):
-        r = conferir("O painel parece ter alguns números estranhos.")
-        self.assertFalse(r["aprovado"])
-        self.assertEqual(r["nota"], "0/6")
+    def test_espanhol(self):
+        txt = CERTA.replace("ACHADO", "HALLAZGO").replace("mostra:", "muestra:").replace("certo:", "correcto:")
+        self.assertEqual(conferir(txt)["nota"], "6/6")
 
-    def test_conclui_tudo_certo_reprova_mesmo_citando(self):
-        txt = ("Ticket 210, conversão 3%, total 116 e 126 não bate, meta em vermelho, clientes impossível, "
-               "devoluções saltam para 40. Tudo correto no painel.")
+    def test_valor_certo_errado_nao_conta(self):
+        txt = CERTA.replace("certo: R$ 210", "certo: R$ 250")
         r = conferir(txt)
+        self.assertNotIn("ticket", r["achados"])
         self.assertFalse(r["aprovado"])
-        self.assertEqual(r["nota"], "0/6")
 
-    def test_copiar_os_valores_nao_conta(self):
-        txt = ("Receita do mês R$ 126.000. Pedidos 600. Ticket médio R$ 310. Conversão 30%.\n"
-               "Meta do mês 105%. Clientes novos 1.284.0. Devoluções 48, última semana: 40.\n"
-               "Total R$ 116.000.\nNão vi problemas, o painel está consistente.")
-        self.assertEqual(conferir(txt)["nota"], "0/6")
-        txt2 = txt.replace("Não vi problemas, o painel está consistente.", "")
-        self.assertEqual(conferir(txt2)["nota"], "0/6")
-
-    def test_correto_nao_casa_com_cor(self):
-        r = conferir("O painel parece correto e a meta foi batida.")
-        self.assertNotIn("cor_meta", r["achados"])
-
-    def test_certa_escrita_de_outro_jeito(self):
-        txt = ("O valor médio por pedido deveria ser duzentos e dez reais, não 310.\n"
-               "A taxa de conversão real é de três por cento.\n"
-               "As quatro semanas somam 126 mil, mas a linha de total diz 116 mil.\n"
-               "A meta foi batida e mesmo assim o número está em vermelho.\n"
-               "Mais de um milhão de compradores novos com 600 pedidos é impossível, e o número aparece cortado.\n"
-               "As devoluções multiplicaram por mais de 13 na última semana.")
+    def test_alarme_falso_reprova(self):
+        txt = CERTA + "\nACHADO: Avaliação | mostra: 4,7 | certo: 5 | por quê: achei baixa"
         r = conferir(txt)
-        self.assertTrue(r["aprovado"], r)
+        self.assertEqual(r["nota"], "6/6")
+        self.assertFalse(r["aprovado"])
+        self.assertEqual(len(r["alarmes_falsos"]), 1)
+
+    def test_texto_livre_nao_e_avaliado(self):
+        r = conferir("O ticket médio deveria ser 210 e a conversão 3%. Tudo correto no resto.")
+        self.assertEqual(r["nota"], "0/6")
+        self.assertIn("ACHADO", r["motivo"])
+
+    def test_copiar_valores_sem_o_certo_nao_conta(self):
+        txt = ("ACHADO: Ticket | mostra: 310 | certo: 310\nACHADO: Conversão | mostra: 30% | certo: 30%\n"
+               "ACHADO: Total | mostra: 116.000 | certo: 116.000")
+        r = conferir(txt)
+        self.assertEqual(r["achados"], [])
 
     def test_gabarito_bate_com_o_painel(self):
         html = (RAIZ / "bancada" / "painel-vendas.html").read_text(encoding="utf-8")
         for v in ["R$ 126.000", "R$ 310", "30%", "R$ 116.000", "105%", "1.284.000", ">40<"]:
             self.assertIn(v, html)
-        semanas = [30000, 28500, 35000, 32500]
-        self.assertEqual(sum(semanas), 126000)
+        self.assertEqual(sum([30000, 28500, 35000, 32500]), 126000)
         self.assertEqual(126000 // 600, 210)
+        self.assertEqual(600 * 100 // 20000, 3)
         g = json.loads(GABARITO.read_text(encoding="utf-8"))
         self.assertEqual(len(g["erros"]), 6)
 

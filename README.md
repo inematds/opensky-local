@@ -57,7 +57,7 @@ Leia o repositório https://github.com/inematds/opensky-local (o README e a past
 |---|---|
 | `kit/rota.py` | Diz se um pedido roda como comando local (sem IA, sem print) ou vai para a IA de visão; aceita português, inglês e espanhol; avisa pedido com dinheiro, envio ou exclusão. |
 | `kit/escolher.py` | Recomenda Ollama, ChatGPT pela assinatura ou Gemini Live pelo que você precisa, com o que sai do PC e o número medido. |
-| `kit/conferir.py` | Dá a nota de uma resposta do agente contra o gabarito da bancada (6 erros plantados). Um erro só conta quando a mesma frase fala do assunto e traz o valor certo ou o sinal do problema; copiar os números do painel não conta, e resposta que conclui "tudo certo" reprova. É régua mecânica: leia a resposta também. |
+| `kit/conferir.py` | Dá a nota da resposta do agente na bancada. O pedido pede uma linha `ACHADO: onde \| mostra: valor \| certo: valor \| por quê` por problema; o conferidor compara os VALORES com o gabarito (6 erros plantados) e conta os alarmes falsos. Aceita formato de número BR, EN e ES. |
 | `bancada/painel-vendas.html` + `gabarito.json` | Painel de vendas fictício com ticket médio, conversão e total errados, cor trocada, número impossível cortado e salto de devoluções. |
 | `bancada/monitor.html` | Monitor de servidor que muda a cada segundo, com botão "Simular incidente" (temperatura passa de 80 °C). |
 | `kit/pedidos-prontos.md` | Seis pedidos para testar o OpenSky (PT, com EN e ES). |
@@ -78,8 +78,9 @@ python3 -m kit bancada                       # caminho das páginas de teste
 
 `python3 -m unittest discover -s tests -t .` cobre: comandos locais em PT/EN/ES, pedidos que precisam de visão,
 aviso da prévia por número, aviso de pedido de risco, entrada vazia, a conta do resumo, a escolha que nunca devolve
-nuvem no modo privado, o aviso do Gemini Live, a recusa com pouca memória, a nota 6/6 em PT e em EN, a nota 0/6 de
-resposta vaga, a reprovação de quem conclui "tudo certo", a cópia dos valores que não conta, "correto" que não vale como "cor", a resposta certa escrita de outro jeito, o gabarito batendo com o painel e as duas saídas da linha de comando.
+nuvem no modo privado, o aviso do Gemini Live, a recusa com pouca memória, a nota 6/6 da resposta certa em PT, EN e ES
+(com números escritos de vários jeitos), o valor certo errado que não conta, o alarme falso que reprova, o texto livre
+que não é avaliado, a cópia dos valores sem o certo, o gabarito batendo com o painel e as duas saídas da linha de comando.
 
 ## Baseado em
 

@@ -636,12 +636,12 @@
 <p class="kicker">Measured</p>
 <h2>Results from the official test and the kit</h2>
 <div class="numeros">
-<div class="numero"><b>369 ms</b><span>from the end of “Scroll down” to the scroll request, with Whisper already loaded and no screenshot (309 ms on the repeat run). Tested on a Mac with an M3 Max and 48 GB of memory.</span></div>
-<div class="numero"><b>7 out of 7</b><span>buttons found by the 2B Qwen3-VL in Ollama, with a median of 1.14 s per button. The 4B Gemma 3 found 1 out of 7. All 7 images came from the same app.</span></div>
-<div class="numero"><b>7.7 ms</b><span>to display a label on screen without AI (20 tries, measured before the screen redrew).</span></div>
-<div class="numero"><b>21 out of 21</b><span>kit tests passed on December 17, 2026. They cover how prompts are handled in 3 languages, how the connection is chosen, and how the hands-on exercise is graded. The exercise gives a failing grade if you just copy the numbers or conclude “everything works.”</span></div>
+<div class="numero"><b>369 ms</b><span>from the end of “Scroll down” to the scroll request (309 ms on the second run). Whisper was already loaded, and no screenshot was taken. The test ran on a Mac with an M3 Max and 48 GB of memory.</span></div>
+<div class="numero"><b>7 out of 7</b><span>buttons found by the 2B Qwen3-VL in Ollama, with a median time of 1.14 s per button. The 4B Gemma 3 found 1 out of 7. All 7 images came from the same app.</span></div>
+<div class="numero"><b>7.7 ms</b><span>to display a label without AI, measured before the screen refreshed (20 attempts).</span></div>
+<div class="numero"><b>21 out of 21</b><span>kit tests passed on December 17, 2026. They checked how prompts are handled in 3 languages, how the connection is chosen, and how the test is scored. The score compares each reported value with the expected value and counts false alarms.</span></div>
 </div>
-<p class="sub" style="font-size:.93rem">Sources: <a href="https://github.com/saadkamal/opensky/blob/main/docs/latency.md" target="_blank" rel="noopener">docs/latency.md</a> and the <a href="https://github.com/saadkamal/opensky" target="_blank" rel="noopener">official repository README</a> (version 0.8.0, checked on December 17, 2026). The sources include the test machine specs and raw logs. The kit tests are in the tests folder.</p>
+<p class="sub" style="font-size:.93rem">Sources include <a href="https://github.com/saadkamal/opensky/blob/main/docs/latency.md" target="_blank" rel="noopener">docs/latency.md</a> and the <a href="https://github.com/saadkamal/opensky" target="_blank" rel="noopener">official repository README</a> (version 0.8.0, checked on December 17, 2026). They include the test machine details and raw logs. The kit tests are in the tests folder.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">
