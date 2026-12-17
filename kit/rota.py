@@ -70,7 +70,7 @@ def classificar(pedido: str) -> dict:
             }
     aviso = ""
     if _COM_RISCO.search(t):
-        aviso = "pedido mexe com dinheiro, envio, exclusão ou instalação: use o nível de aprovação 'a cada clique e tecla'"
+        aviso = "pedido mexe com dinheiro, envio, exclusão ou instalação: mantenha a aprovação a cada ação ('Ask for every action')"
     return {
         "pedido": pedido, "caminho": "visao", "comando": "", "o_que_faz": "a IA recebe o pedido e um print atual da tela, e propõe a ação",
         "sai_do_pc": "o pedido e o print vão para o modelo escolhido (fica no PC só com Ollama, MonstarX Studio ou MiniCPM)",

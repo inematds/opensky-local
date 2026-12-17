@@ -17,7 +17,7 @@ Construir do zero: [PLAYBOOK.md](PLAYBOOK.md)
 ## Pedido para colar na sua IA
 
 ```text
-Leia o repositório https://github.com/inematds/opensky-local (o README e a pasta kit). Me explique em linguagem simples o que o OpenSky faz, o que sai do meu computador em cada conexão e os riscos. Não instale nem mude nada antes do meu sim. Primeiro me pergunte: qual é o meu sistema, se eu quero que nada saia do computador, se eu tenho assinatura do ChatGPT e quanta memória eu tenho. Baixe o kit numa pasta minha, rode os testes e me mostre que passaram. Rode "python3 -m kit escolher" com as minhas respostas e me explique a recomendação. Com o meu sim, me mostre o arquivo certo na página oficial de versões e como conferir o SHA256, e me guie na instalação e nas permissões, um passo por vez. O primeiro teste é sem IA: "label Olá" e "Role para baixo". Depois abra a bancada do kit, me dê o pedido pronto do painel de vendas, eu colo no OpenSky, e você roda "python3 -m kit conferir" com a resposta dele e me diz a nota. Lembre-me de ligar a aprovação "a cada clique e tecla" antes de qualquer coisa com dinheiro, envio ou exclusão.
+Leia o repositório https://github.com/inematds/opensky-local (o README e a pasta kit). Me explique em linguagem simples o que o OpenSky faz, o que sai do meu computador em cada conexão e os riscos. Não instale nem mude nada antes do meu sim. Primeiro me pergunte: qual é o meu sistema, se eu quero que nada saia do computador, se eu tenho assinatura do ChatGPT e quanta memória eu tenho. Baixe o kit numa pasta minha, rode os testes e me mostre que passaram. Rode "python3 -m kit escolher" com as minhas respostas e me explique a recomendação. Com o meu sim, me mostre o arquivo certo na página oficial de versões e como conferir o SHA256, e me guie na instalação e nas permissões, um passo por vez. O primeiro teste é sem IA: "label Olá" e "Role para baixo". Depois abra a bancada do kit, me dê o pedido pronto do painel de vendas, eu colo no OpenSky, e você roda "python3 -m kit conferir" com a resposta dele e me diz a nota. Lembre-me de manter a aprovação a cada ação ("Ask for every action") antes de qualquer coisa com dinheiro, envio ou exclusão.
 ```
 
 ## Usar sem instalar e onde baixar
@@ -33,13 +33,13 @@ Leia o repositório https://github.com/inematds/opensky-local (o README e a past
 | # | Passo | Comando / o que acontece | Quem |
 |---|---|---|---|
 | 1 | Baixar o kit | `git clone https://github.com/inematds/opensky-local && cd opensky-local` | 🤖 |
-| 2 | Testar o kit | `python3 -m unittest discover -s tests -t .` → `Ran 21 tests … OK` | ⚙️ |
+| 2 | Testar o kit | `python3 -m unittest discover -s tests -t .` → `Ran 23 tests … OK` | ⚙️ |
 | 3 | Escolher a conexão | `python3 -m kit escolher --privado` (ou `--chatgpt`, `--tela-ao-vivo`, `--ram 8`) | ⚙️ |
 | 4 | Instalar o OpenSky (e o Ollama, se local) | passo a passo em [kit/instalar.md](kit/instalar.md); conferir o SHA256 | 🧠 + 🤖 |
 | 5 | Primeiro teste sem IA | na barra do OpenSky: `label Olá`, `Role para baixo` | 🧠 |
 | 6 | Ver o caminho dos seus pedidos | `python3 -m kit rota "Role para baixo" "o que diz esse erro?"` | ⚙️ |
 | 7 | Dar nota ao agente | abrir `bancada/painel-vendas.html`, mandar o pedido 3 de [kit/pedidos-prontos.md](kit/pedidos-prontos.md), salvar a resposta e rodar `python3 -m kit conferir resposta.txt` | 🧠 + 🤖 + ⚙️ |
-| 8 | Usar com freio | nível "Every click and keystroke" (a cada clique e tecla) em Preferences → Action approval para o que for sensível; Stop ao sair | 🧠 |
+| 8 | Usar com freio | manter "Ask for every action" (padrão da 0.8.0) em Preferences → Action approval; Stop ao sair | 🧠 |
 
 ---
 
@@ -74,7 +74,7 @@ python3 -m kit conferir resposta.txt        # sai 0 com 6/6, 1 abaixo disso
 python3 -m kit bancada                       # caminho das páginas de teste
 ```
 
-### Testes (21)
+### Testes (23)
 
 `python3 -m unittest discover -s tests -t .` cobre: comandos locais em PT/EN/ES, pedidos que precisam de visão,
 aviso da prévia por número, aviso de pedido de risco, entrada vazia, a conta do resumo, a escolha que nunca devolve
@@ -86,7 +86,7 @@ que não é avaliado, a cópia dos valores sem o certo, o gabarito batendo com o
 
 O repositório oficial do OpenSky, https://github.com/saadkamal/opensky (MIT, versão 0.8.0, lido em 17/12/2026):
 README, SECURITY.md, docs/commands.md, docs/local.md, docs/latency.md, docs/fast-voice.md e docs/costs.md. Os
-números citados são de lá, medidos num Mac M3 Max de 48 GB. Este kit não é oficial.
+números citados são de lá, medidos num Mac M3 Max de 48 GB. Este kit não é oficial. A foto do topo do guia é um quadro da demonstração oficial (MIT); as cenas de cozinha das demonstrações são da Mixkit, sob a [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree).
 
 ## Licença
 

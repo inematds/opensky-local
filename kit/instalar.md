@@ -2,7 +2,7 @@
 
 Passos das páginas oficiais (README e docs/local.md de github.com/saadkamal/opensky, versão 0.8.0, 17/12/2026).
 **Não testamos o app**: nossa máquina é Linux ARM e o OpenSky sai para Linux x64, Windows x64 e Mac Apple Silicon.
-O que testamos é este kit (21 testes).
+O que testamos é este kit (23 testes).
 
 ## 1. Baixar
 
@@ -61,6 +61,6 @@ sistema. No Linux com GNOME Wayland, o sistema pergunta antes de compartilhar a 
 
 ## 7. Ajustes que importam
 
-- **Preferences → Action approval:** "a cada clique e tecla" para tudo que for sensível.
+- **Preferences → Action approval:** deixe "Ask for every action", o padrão da 0.8.0 (na versão seguinte, "Every click and keystroke" para o que for sensível).
 - **Preferences → Pointer tolerance:** "Controller" se você usa controle de videogame e o OpenSky pausa sozinho.
 - **Listen automatically on launch:** desligado, se você não quer que a escuta comece ao abrir.

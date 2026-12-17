@@ -410,8 +410,8 @@
 <p class="porque"><span>Por quê</span> Você decide onde a sua tela vai parar, e paga só quando quer.</p>
 </article>
 <article class="passo">
-<header><span class="n">4</span><h3>Antes do clique perigoso, ele pergunta</h3></header>
-<div class="quem"><span class="tag prog">O programa</span><p>Se o passo paga, envia, apaga, instala ou aceita termos, aparece uma prévia com a ação, o app e o texto exato.</p></div>
+<header><span class="n">4</span><h3>Antes de agir, ele pergunta</h3></header>
+<div class="quem"><span class="tag prog">O programa</span><p>Antes de cada clique ou digitação que a IA propõe, aparece uma prévia com a ação, o app e o texto exato (é o padrão da versão 0.8.0).</p></div>
 <div class="quem"><span class="tag">Você</span><p>Confere e clica em permitir só desta vez, ou cancela. Mexeu no mouse? Ele para.</p></div>
 <p class="porque"><span>Por quê</span> O clique aprovado vai direto para o seu sistema. Não tem modo ensaio.</p>
 </article>
@@ -522,8 +522,8 @@
 <div class="bloco">
 <h3>Os freios que existem</h3>
 <ul class="lista sim">
-<li><div><strong>Pergunta antes do passo perigoso</strong><span>pagar, enviar, postar, apagar, instalar, aceitar termos. Quem decide é o programa no seu PC, pelo nome do botão, pelo app e pela tecla, não a IA.</span></div></li>
-<li><div><strong>Nível "a cada clique e tecla"</strong><span>pergunta antes de tudo. Use para o que for sensível.</span></div></li>
+<li><div><strong>Pergunta antes de cada ação</strong><span>na versão 0.8.0, o padrão ("Ask for every action") mostra a ação, o app e o texto exato antes de cada clique ou digitação, e espera o seu sim.</span></div></li>
+<li><div><strong>Não afrouxe</strong><span>"Ask for clicks only" deixa a IA digitar sem perguntar; "Never ask" deixa até clicar. A próxima versão traz um modo que pergunta só antes de pagar, enviar ou apagar.</span></div></li>
 <li><div><strong>Você mexeu, ele para</strong><span>mover o mouse ou apertar Esc interrompe.</span></div></li>
 </ul>
 </div>
@@ -573,7 +573,7 @@
 <ul class="lista sim">
 <li><div><strong>Windows 10 ou 11, Mac com chip Apple, ou Linux comum de 64 bits.</strong><span>O arquivo certo está na página de versões do projeto.</span></div></li>
 <li><div><strong>Para a IA no seu PC: o Ollama.</strong><span>O Ollama é um programa grátis que roda modelos de IA no seu computador. O modelo indicado tem 2 bilhões de parâmetros (é dos pequenos).</span></div></li>
-<li><div><strong>Para o kit: Python 3.</strong><span>Python é a linguagem em que o kit foi escrito. Testado em Linux com Python 3.12 em 17/12/2026, 21 de 21 testes.</span></div></li>
+<li><div><strong>Para o kit: Python 3.</strong><span>Python é a linguagem em que o kit foi escrito. Testado em Linux com Python 3.12 em 17/12/2026, 23 de 23 testes.</span></div></li>
 </ul>
 </div>
 <div class="bloco">
@@ -601,7 +601,7 @@
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
 </div>
-<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/opensky-local (o README e a pasta kit). Me explique em linguagem simples o que o OpenSky faz, o que sai do meu computador em cada conexão e os riscos. Não instale nem mude nada antes do meu sim. Primeiro me pergunte: qual é o meu sistema, se eu quero que nada saia do computador, se eu tenho assinatura do ChatGPT e quanta memória eu tenho. Baixe o kit numa pasta minha, rode os testes e me mostre que passaram. Rode "python3 -m kit escolher" com as minhas respostas e me explique a recomendação. Com o meu sim, me mostre o arquivo certo na página oficial de versões e como conferir o SHA256, e me guie na instalação e nas permissões, um passo por vez. O primeiro teste é sem IA: "label Olá" e "Role para baixo". Depois abra a bancada do kit, me dê o pedido pronto do painel de vendas, eu colo no OpenSky, e você roda "python3 -m kit conferir" com a resposta dele e me diz a nota. Lembre-me de ligar a aprovação "a cada clique e tecla" antes de qualquer coisa com dinheiro, envio ou exclusão.</pre>
+<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/opensky-local (o README e a pasta kit). Me explique em linguagem simples o que o OpenSky faz, o que sai do meu computador em cada conexão e os riscos. Não instale nem mude nada antes do meu sim. Primeiro me pergunte: qual é o meu sistema, se eu quero que nada saia do computador, se eu tenho assinatura do ChatGPT e quanta memória eu tenho. Baixe o kit numa pasta minha, rode os testes e me mostre que passaram. Rode "python3 -m kit escolher" com as minhas respostas e me explique a recomendação. Com o meu sim, me mostre o arquivo certo na página oficial de versões e como conferir o SHA256, e me guie na instalação e nas permissões, um passo por vez. O primeiro teste é sem IA: "label Olá" e "Role para baixo". Depois abra a bancada do kit, me dê o pedido pronto do painel de vendas, eu colo no OpenSky, e você roda "python3 -m kit conferir" com a resposta dele e me diz a nota. Lembre-me de manter a aprovação a cada ação ("Ask for every action") antes de qualquer coisa com dinheiro, envio ou exclusão.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
@@ -625,9 +625,9 @@
 <div class="numero"><b>369 ms</b><span>do fim da fala "Scroll down" até o pedido de rolar, com o Whisper já carregado, sem print (309 ms na repetição). Mac M3 Max de 48 GB.</span></div>
 <div class="numero"><b>7 de 7</b><span>botões achados pelo Qwen3-VL de 2B no Ollama, em 1,14 s cada (mediana). O Gemma 3 de 4B achou 1 de 7. São 7 imagens de um app só.</span></div>
 <div class="numero"><b>7,7 ms</b><span>para mostrar um rótulo na tela, sem IA (20 tentativas, antes da tela redesenhar).</span></div>
-<div class="numero"><b>21 de 21</b><span>testes do kit passando em 17/12/2026: caminho dos pedidos em 3 línguas, escolha da conexão e a nota da bancada, que compara cada valor apontado com o gabarito e conta os alarmes falsos.</span></div>
+<div class="numero"><b>23 de 23</b><span>testes do kit passando em 17/12/2026: caminho dos pedidos em 3 línguas, escolha da conexão e a nota da bancada, que compara cada valor apontado com o gabarito e conta os alarmes falsos.</span></div>
 </div>
-<p class="sub" style="font-size:.93rem">Fontes: <a href="https://github.com/saadkamal/opensky/blob/main/docs/latency.md" target="_blank" rel="noopener">docs/latency.md</a> e <a href="https://github.com/saadkamal/opensky" target="_blank" rel="noopener">README do repositório oficial</a> (versão 0.8.0, conferidos em 17/12/2026; a máquina e os registros brutos estão lá). Testes do kit: pasta tests.</p>
+<p class="sub" style="font-size:.93rem">Fontes: <a href="https://github.com/saadkamal/opensky/blob/main/docs/latency.md" target="_blank" rel="noopener">docs/latency.md</a> e <a href="https://github.com/saadkamal/opensky" target="_blank" rel="noopener">README do repositório oficial</a> (versão 0.8.0, conferidos em 17/12/2026; a máquina e os registros brutos estão lá). Testes do kit: pasta tests. Foto do topo: quadro da demonstração oficial do OpenSky (MIT); a imagem da receita dentro dela vem da <a href="https://mixkit.co/license/#videoFree" target="_blank" rel="noopener">Mixkit</a>, sob a licença gratuita deles.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">

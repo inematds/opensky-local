@@ -35,8 +35,8 @@ class Rota(unittest.TestCase):
         self.assertIn("prévia", classificar("click 2")["aviso"])
 
     def test_pedido_de_risco_pede_nivel_maximo(self):
-        self.assertIn("a cada clique", classificar("pague o boleto no banco")["aviso"])
-        self.assertIn("a cada clique", classificar("envie o e-mail para o cliente")["aviso"])
+        self.assertIn("a cada ação", classificar("pague o boleto no banco")["aviso"])
+        self.assertIn("a cada ação", classificar("envie o e-mail para o cliente")["aviso"])
 
     def test_vazio_recusa(self):
         with self.assertRaises(ValueError):
