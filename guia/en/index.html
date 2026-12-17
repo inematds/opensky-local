@@ -328,12 +328,12 @@
 <header class="hero" id="top"><div class="wrap">
 <div class="h-top">
 <h1>
-<span class="marcao"><span class="nm">OpenSky Local</span> <span class="esp">the open-source agent that uses your computer and runs AI on it</span></span><span class="vh">: </span>
-<span class="manchete"><span class="l">The AI uses your PC.</span> <span class="l">Simple tasks skip AI.</span> <span class="l">Your screen stays yours.</span></span>
+<span class="marcao"><span class="nm">OpenSky Local</span> <span class="esp">the open-source agent that uses your computer, with AI that runs on it</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">AI controls your PC.</span> <span class="l">Simple tasks skip AI.</span> <span class="l">Your screen stays yours.</span></span>
 </h1>
-<p class="lead">OpenSky is a free, open-source agent that opens apps, clicks, and types for you on Windows, Mac, and Linux. Simple tasks like scrolling a page need no AI or screenshots. When the agent needs to see your screen, the AI can run on your computer. This kit shows how the agent handles each prompt and tests it before you rely on it.</p>
+<p class="lead">OpenSky is a free, open-source agent that opens apps, clicks, and types for you on Windows, Mac, and Linux. Simple tasks like scrolling run without AI or screenshots. When OpenSky needs to see your screen, the AI can run on your computer. This kit shows how OpenSky handles each prompt and tests the agent before you rely on it.</p>
 </div>
-<figure class="f2"><img alt="OpenSky Local banner showing the agent that uses your PC and calls on AI only when it needs to see your screen" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
+<figure class="f2"><img alt="OpenSky Local banner showing the agent that controls your PC and uses AI only when it needs to see your screen" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
 <div class="h-bot">
 <div class="cta">
 <a class="btn" href="#comecar">Copy the prompt and get started</a>
@@ -341,11 +341,11 @@
 </div>
 <ul class="fatos">
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free and open source (MIT license). Windows, Mac, and Linux.</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Scroll, open apps, and open new tabs without AI, screenshots, or internet access.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Scrolling, opening apps, and opening new tabs work without AI, screenshots, or an internet connection.</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>In the official test, a small vision model running on the computer found 7 out of 7 buttons.</span></li>
 </ul>
 </div>
-<figure class="f1"><img alt="Computer with the agent's command bar open on the screen" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+<figure class="f1"><img alt="Official demo showing a recipe on screen and the OpenSky bar answering 500 g using the local model" height="619" src="../assets/hero.jpg" width="1100"/></figure>
 </div></header>
 
 <main>
@@ -365,6 +365,8 @@
 <p class="analogia"><b>Like in everyday life:</b> A cashier can open the register on their own. They call the manager only when they run into something unfamiliar. OpenSky is the cashier. The AI that looks at the screen is the manager.</p>
 </div></div></section>
 
+
+
 <section id="quem"><div class="wrap">
 <p class="kicker">Who it is for</p>
 <h2>It’s for you if…</h2>
@@ -383,6 +385,8 @@
 <p class="usa">Use local commands and voice control on your PC (Whisper)</p></article>
 </div>
 </div></section>
+
+
 
 <section id="passos"><div class="wrap">
 <figure class="largo topo-sec"><img alt="Six things about the kit: simple commands without AI, AI sees your screen only when needed, Ollama and Whisper run on your PC, what leaves your computer, confirmation before risky clicks, and a test setup with deliberate errors" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
@@ -414,6 +418,8 @@
 </article>
 </div>
 </div></section>
+
+
 
 <section id="jeitos"><div class="wrap">
 <p class="kicker">The 3 paths</p>
@@ -485,6 +491,8 @@
 </table>
 </div>
 </div></section>
+
+
 
 <section id="importantes"><div class="wrap">
 <p class="kicker">Important questions</p>
@@ -560,25 +568,27 @@
 </div>
 </div></section>
 
+
+
 <section id="precisa"><div class="wrap">
 <p class="kicker">Before you install</p>
-<h2>What you need and what the kit doesn't promise</h2>
-<p class="sub"><strong>We didn't test OpenSky here:</strong> our computer runs Linux on an ARM processor. The app is available for Windows, Macs with Apple silicon, and x64 Linux. We tested the kit and included the results of the official test, which ran on a Mac.</p>
+<h2>What you need and what the kit doesn’t promise</h2>
+<p class="sub"><strong>We didn’t test OpenSky here:</strong> Our computer runs Linux on an ARM processor. The app is available for Windows, Macs with Apple silicon, and Linux (x64). We tested the kit and included the results of the official test, which ran on a Mac.</p>
 <div class="duas">
 <div class="bloco">
 <h3>What you need</h3>
 <ul class="lista sim">
-<li><div><strong>Windows 10 or 11, a Mac with Apple silicon, or 64-bit Linux (x64).</strong><span>You'll find the right file on the project's releases page.</span></div></li>
-<li><div><strong>To run AI on your computer, you need Ollama.</strong><span>Ollama is a free program that runs AI models on your computer. The recommended model has 2 billion parameters, making it one of the smaller models.</span></div></li>
-<li><div><strong>To use the kit, you need Python 3.</strong><span>The kit is written in Python. On December 17, 2026, it passed 17 out of 17 tests on Linux with Python 3.12.</span></div></li>
+<li><div><strong>Windows 10 or 11, a Mac with Apple silicon, or 64-bit Linux on an x64 processor.</strong><span>You’ll find the right file on the project’s releases page.</span></div></li>
+<li><div><strong>Ollama to run AI on your computer.</strong><span>Ollama is a free program that runs AI models on your computer. The recommended model has 2 billion parameters, which makes it one of the smaller models.</span></div></li>
+<li><div><strong>Python 3 to run the kit.</strong><span>The kit is written in Python. It passed 21 out of 21 tests on Linux with Python 3.12 on December 17, 2026.</span></div></li>
 </ul>
 </div>
 <div class="bloco">
-<h3>What the kit doesn't promise</h3>
+<h3>What the kit doesn’t promise</h3>
 <ul class="lista">
-<li><div><strong>That it will install OpenSky for you.</strong><span>The prompt below asks your AI to guide you through setup and get your approval at each step.</span></div></li>
-<li><div><strong>That the agent will get everything right.</strong><span>The test setup shows the score on a dashboard. The official test scored 7 out of 7 using 7 images from a single app.</span></div></li>
-<li><div><strong>That everything will stay the same.</strong><span>A new version of OpenSky comes out almost every day. Review the permissions with each update.</span></div></li>
+<li><div><strong>That it will install OpenSky for you.</strong><span>The prompt below asks your AI to guide you through installation and get your approval at each step.</span></div></li>
+<li><div><strong>That the agent will get everything right.</strong><span>The test dashboard shows the score. The official test scored 7 out of 7 using 7 images from a single app.</span></div></li>
+<li><div><strong>That things will stay the same.</strong><span>A new version of OpenSky comes out almost every day. Review the permissions with each update.</span></div></li>
 </ul>
 </div>
 </div>
@@ -588,29 +598,31 @@
 <p class="kicker">In practice</p>
 <h2>To get started, paste this prompt into your AI</h2>
 <ol class="tres">
-<li><p>Open Claude Code or Codex in a folder of your own. These AI tools can work with files on your computer and always ask for permission.</p></li>
+<li><p>Open Claude Code or Codex in a folder of your own. These AI tools can work with files on your computer and ask before making changes if you set them up that way.</p></li>
 <li><p>Paste the prompt. The AI reads the kit, asks what you need, and tells you which connection to use and what data leaves your computer.</p></li>
-<li><p>Once you give permission, the AI walks you through setup, the first test without AI, and the benchmark. If the agent finds fewer than 6 out of 6 errors, keep checking your numbers yourself.</p></li>
+<li><p>Once you give the go-ahead, the AI walks you through installation, the first test without AI, and the test bench challenge. The agent needs to catch 6 out of 6 errors before it can check your numbers on its own.</p></li>
 </ol>
 <div class="pedido">
 <div class="pedido-barra">
-<p>This prompt is for the AI. All you need to do is copy it.</p>
+<p>This text is for the AI. Just copy it.</p>
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
 </div>
-<pre id="pedidoTxt">Read the https://github.com/inematds/opensky-local repository, including the README and the kit folder. Explain in plain language what OpenSky does, what data leaves my computer with each connection, and what the risks are. Ask for my permission before installing or changing anything. First, ask me which operating system I use, whether I want to keep all data on my computer, whether I have a ChatGPT subscription, and how much memory my computer has. Download the kit to a folder of my own, run the tests, and show me that they passed. Run "python3 -m kit escolher" with my answers and explain the recommendation. Once I give permission, show me which file to download from the official releases page and how to verify its SHA256 checksum. Then walk me through installation and permissions one step at a time. The first test runs without AI: "label Hello" and "Scroll down". Then open the benchmark in the kit and give me the sales dashboard prompt, ready to paste. I'll paste it into OpenSky. Run "python3 -m kit conferir" with OpenSky's response and tell me the score. Remind me to turn on the "a cada clique e tecla" approval option before doing anything involving money, sending something, or deleting something.</pre>
+<pre id="pedidoTxt">Read the README and the kit folder in the https://github.com/inematds/opensky-local repository. Explain in plain language what OpenSky does, what data leaves my computer with each connection, and what the risks are. Wait for my approval before installing or changing anything. First, ask what operating system I use, whether I want all data to stay on my computer, whether I have a ChatGPT subscription, and how much memory I have. Download the kit into a folder of my own, run the tests, and show me that they passed. Run "python3 -m kit escolher" with my answers and explain the recommendation. Once I give the go-ahead, show me the right file on the official releases page and how to verify its SHA256 checksum. Then walk me through installation and permissions one step at a time. The first test runs without AI. Use "label Hello" and "Scroll down". Then open the kit's test bench and give me the ready-to-use prompt for the sales dashboard. I'll paste it into OpenSky. Run "python3 -m kit conferir" with OpenSky's response and tell me the score. Remind me to turn on "a cada clique e tecla" approval before doing anything that involves money, sending anything, or deleting anything.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
-<div class="bloco"><h3>Just want to see how it works?</h3><p class="mut">This guide and the videos show what OpenSky does. You can watch recorded demos on the official project page (github.com/saadkamal/opensky, checked on December 17, 2026).</p></div>
-<div class="bloco"><h3>Where can you download it?</h3><p class="mut">You can download OpenSky installers for Windows, Mac, and Linux from the official project's releases page. The kit comes as a folder of files. You can find it at <a href="https://github.com/inematds/opensky-local" target="_blank" rel="noopener">github.com/inematds/opensky-local</a>.</p></div>
-<div class="bloco"><h3>Are you technical?</h3><p class="mut">The commands and files are in the <a href="https://github.com/inematds/opensky-local/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, see the <a href="https://github.com/inematds/opensky-local/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+<div class="bloco"><h3>Just want to see how it works?</h3><p class="mut">This guide shows what OpenSky does and what data leaves your computer. You can watch recorded demos on the <a href="https://github.com/saadkamal/opensky" target="_blank" rel="noopener">official project page</a> (checked December 17, 2026).</p></div>
+<div class="bloco"><h3>Where can you download it?</h3><p class="mut">You can get the OpenSky installer for Windows, Mac, and Linux on the project's official <a href="https://github.com/saadkamal/opensky/releases" target="_blank" rel="noopener">releases page</a>. The kit comes as a folder of files. You can find it at <a href="https://github.com/inematds/opensky-local" target="_blank" rel="noopener">github.com/inematds/opensky-local</a>.</p></div>
+<div class="bloco"><h3>Are you technical?</h3><p class="mut">You'll find the commands and files in the <a href="https://github.com/inematds/opensky-local/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, see the <a href="https://github.com/inematds/opensky-local/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
 </div>
 </div></div></section>
 
 <section id="video" data-gv-secao hidden><div class="wrap">
 <p class="kicker">Videos</p>
 <h2>Watch videos about the project</h2>
+
+
 
 <!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
 
@@ -624,12 +636,12 @@
 <p class="kicker">Measured</p>
 <h2>Results from the official test and the kit</h2>
 <div class="numeros">
-<div class="numero"><b>369 ms</b><span>from the end of “Scroll down” to the scroll request. Whisper was already loaded, and no screenshot was taken. The repeat took 309 ms. Tested on an M3 Max Mac with 48 GB.</span></div>
-<div class="numero"><b>7 out of 7</b><span>buttons found by Qwen3-VL 2B in Ollama, with a median time of 1.14 s per button. Gemma 3 4B found 1 out of 7. All 7 images came from the same app.</span></div>
-<div class="numero"><b>7.7 ms</b><span>to display a label without AI, measured before the screen refreshed. The test ran 20 times.</span></div>
-<div class="numero"><b>17 out of 17</b><span>kit tests passed on December 17, 2026. They covered how prompts are handled in 3 languages, how the connection is selected, and the benchmark score.</span></div>
+<div class="numero"><b>369 ms</b><span>from the end of “Scroll down” to the scroll request, with Whisper already loaded and no screenshot (309 ms on the repeat run). Tested on a Mac with an M3 Max and 48 GB of memory.</span></div>
+<div class="numero"><b>7 out of 7</b><span>buttons found by the 2B Qwen3-VL in Ollama, with a median of 1.14 s per button. The 4B Gemma 3 found 1 out of 7. All 7 images came from the same app.</span></div>
+<div class="numero"><b>7.7 ms</b><span>to display a label on screen without AI (20 tries, measured before the screen redrew).</span></div>
+<div class="numero"><b>21 out of 21</b><span>kit tests passed on December 17, 2026. They cover how prompts are handled in 3 languages, how the connection is chosen, and how the hands-on exercise is graded. The exercise gives a failing grade if you just copy the numbers or conclude “everything works.”</span></div>
 </div>
-<p class="sub" style="font-size:.93rem">Sources: docs/latency.md and the README in the official repository at github.com/saadkamal/opensky (version 0.8.0, checked on December 17, 2026). The test machine details and raw logs are there. The kit’s tests are in the tests folder.</p>
+<p class="sub" style="font-size:.93rem">Sources: <a href="https://github.com/saadkamal/opensky/blob/main/docs/latency.md" target="_blank" rel="noopener">docs/latency.md</a> and the <a href="https://github.com/saadkamal/opensky" target="_blank" rel="noopener">official repository README</a> (version 0.8.0, checked on December 17, 2026). The sources include the test machine specs and raw logs. The kit tests are in the tests folder.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">
@@ -645,9 +657,11 @@
 </div>
 </div></div></section>
 
+
+
 <section class="fecho"><div class="wrap">
-<h2>What would you let AI do on your computer if everything on your screen stayed on your device?</h2>
-<p>The OpenSky Local kit is free and available online at inema.club.</p>
+<h2>What would you let an AI do on your computer if everything on your screen stayed there?</h2>
+<p>The OpenSky Local kit is free to use online at <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>.</p>
 <div class="cta"><a class="btn" href="#comecar">Copy the prompt and get started</a></div>
 <p class="tresv"><a href="https://github.com/inematds/opensky-local/blob/main/README.en.md" target="_blank" rel="noopener">Step-by-step technical guide</a><a href="https://github.com/inematds/opensky-local/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Build from scratch (playbook)</a><a href="https://github.com/inematds/opensky-local" target="_blank" rel="noopener">The kit on GitHub</a></p>
 </div></section>

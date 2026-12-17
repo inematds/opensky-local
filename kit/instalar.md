@@ -2,7 +2,7 @@
 
 Passos das páginas oficiais (README e docs/local.md de github.com/saadkamal/opensky, versão 0.8.0, 17/12/2026).
 **Não testamos o app**: nossa máquina é Linux ARM e o OpenSky sai para Linux x64, Windows x64 e Mac Apple Silicon.
-O que testamos é este kit (17 testes).
+O que testamos é este kit (21 testes).
 
 ## 1. Baixar
 

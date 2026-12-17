@@ -345,7 +345,7 @@
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>No teste oficial, um modelo de visão pequeno, rodando no computador, achou 7 de 7 botões.</span></li>
 </ul>
 </div>
-<figure class="f1"><img alt="Computador com a barra de comando do agente aberta sobre a tela" height="733" src="assets/hero.jpg" width="1100"/></figure>
+<figure class="f1"><img alt="Demonstração oficial: receita na tela e a barra do OpenSky respondendo 500 g com o modelo local" height="619" src="assets/hero.jpg" width="1100"/></figure>
 </div></header>
 
 <main>
@@ -573,7 +573,7 @@
 <ul class="lista sim">
 <li><div><strong>Windows 10 ou 11, Mac com chip Apple, ou Linux comum de 64 bits.</strong><span>O arquivo certo está na página de versões do projeto.</span></div></li>
 <li><div><strong>Para a IA no seu PC: o Ollama.</strong><span>O Ollama é um programa grátis que roda modelos de IA no seu computador. O modelo indicado tem 2 bilhões de parâmetros (é dos pequenos).</span></div></li>
-<li><div><strong>Para o kit: Python 3.</strong><span>Python é a linguagem em que o kit foi escrito. Testado em Linux com Python 3.12 em 17/12/2026, 17 de 17 testes.</span></div></li>
+<li><div><strong>Para o kit: Python 3.</strong><span>Python é a linguagem em que o kit foi escrito. Testado em Linux com Python 3.12 em 17/12/2026, 21 de 21 testes.</span></div></li>
 </ul>
 </div>
 <div class="bloco">
@@ -591,7 +591,7 @@
 <p class="kicker">Na prática</p>
 <h2>Para começar, cole este pedido na sua IA</h2>
 <ol class="tres">
-<li><p>Abra o Claude Code ou o Codex (IAs que mexem em arquivos no seu computador, sempre pedindo licença) numa pasta sua.</p></li>
+<li><p>Abra o Claude Code ou o Codex (IAs que mexem em arquivos no seu computador e pedem licença antes de mudar algo, se você deixar assim) numa pasta sua.</p></li>
 <li><p>Cole o pedido. A IA lê o kit, pergunta o que você precisa e diz qual conexão usar e o que sai do seu computador.</p></li>
 <li><p>Com o seu sim, ela guia a instalação, o primeiro teste sem IA e a prova da bancada. Abaixo de 6 de 6 erros achados, o agente ainda não confere os seus números sozinho.</p></li>
 </ol>
@@ -605,8 +605,8 @@
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
-<div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Este guia e os vídeos mostram o que ele faz. O projeto tem demonstrações gravadas na página oficial (github.com/saadkamal/opensky, conferida em 17/12/2026).</p></div>
-<div class="bloco"><h3>Onde baixar?</h3><p class="mut">O OpenSky tem instalador para Windows, Mac e Linux na página de versões do projeto oficial. O kit não tem instalador: é uma pasta de arquivos. O repositório é <a href="https://github.com/inematds/opensky-local" target="_blank" rel="noopener">github.com/inematds/opensky-local</a>.</p></div>
+<div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Este guia mostra o que ele faz e o que sai do seu PC. O projeto tem demonstrações gravadas na <a href="https://github.com/saadkamal/opensky" target="_blank" rel="noopener">página oficial</a> (conferida em 17/12/2026).</p></div>
+<div class="bloco"><h3>Onde baixar?</h3><p class="mut">O OpenSky tem instalador para Windows, Mac e Linux na <a href="https://github.com/saadkamal/opensky/releases" target="_blank" rel="noopener">página de versões</a> do projeto oficial. O kit não tem instalador: é uma pasta de arquivos. O repositório é <a href="https://github.com/inematds/opensky-local" target="_blank" rel="noopener">github.com/inematds/opensky-local</a>.</p></div>
 <div class="bloco"><h3>É técnico?</h3><p class="mut">Os comandos e os arquivos estão no <a href="https://github.com/inematds/opensky-local/blob/main/README.md" target="_blank" rel="noopener">README</a>. Para montar do zero, veja o <a href="https://github.com/inematds/opensky-local/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
 </div>
 </div></div></section>
@@ -625,9 +625,9 @@
 <div class="numero"><b>369 ms</b><span>do fim da fala "Scroll down" até o pedido de rolar, com o Whisper já carregado, sem print (309 ms na repetição). Mac M3 Max de 48 GB.</span></div>
 <div class="numero"><b>7 de 7</b><span>botões achados pelo Qwen3-VL de 2B no Ollama, em 1,14 s cada (mediana). O Gemma 3 de 4B achou 1 de 7. São 7 imagens de um app só.</span></div>
 <div class="numero"><b>7,7 ms</b><span>para mostrar um rótulo na tela, sem IA (20 tentativas, antes da tela redesenhar).</span></div>
-<div class="numero"><b>17 de 17</b><span>testes do kit passando em 17/12/2026: caminho dos pedidos em 3 línguas, escolha da conexão e a nota da bancada.</span></div>
+<div class="numero"><b>21 de 21</b><span>testes do kit passando em 17/12/2026: caminho dos pedidos em 3 línguas, escolha da conexão e a nota da bancada, que reprova quem só copia os números ou conclui "tudo certo".</span></div>
 </div>
-<p class="sub" style="font-size:.93rem">Fontes: docs/latency.md e README do repositório oficial github.com/saadkamal/opensky (versão 0.8.0, conferidos em 17/12/2026; a máquina e os registros brutos estão lá). Testes do kit: pasta tests.</p>
+<p class="sub" style="font-size:.93rem">Fontes: <a href="https://github.com/saadkamal/opensky/blob/main/docs/latency.md" target="_blank" rel="noopener">docs/latency.md</a> e <a href="https://github.com/saadkamal/opensky" target="_blank" rel="noopener">README do repositório oficial</a> (versão 0.8.0, conferidos em 17/12/2026; a máquina e os registros brutos estão lá). Testes do kit: pasta tests.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">
@@ -645,7 +645,7 @@
 
 <section class="fecho"><div class="wrap">
 <h2>O que você deixaria uma IA fazer no seu computador, se a sua tela não saísse dele?</h2>
-<p>O kit OpenSky Local é grátis no inema.club, direto na internet.</p>
+<p>O kit OpenSky Local é grátis no <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, direto na internet.</p>
 <div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a></div>
 <p class="tresv"><a href="https://github.com/inematds/opensky-local/blob/main/README.md" target="_blank" rel="noopener">O passo a passo técnico</a><a href="https://github.com/inematds/opensky-local/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir do zero (playbook)</a><a href="https://github.com/inematds/opensky-local" target="_blank" rel="noopener">O kit no GitHub</a></p>
 </div></section>

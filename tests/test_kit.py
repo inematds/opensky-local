@@ -85,6 +85,35 @@ class Conferir(unittest.TestCase):
         self.assertFalse(r["aprovado"])
         self.assertEqual(r["nota"], "0/6")
 
+    def test_conclui_tudo_certo_reprova_mesmo_citando(self):
+        txt = ("Ticket 210, conversão 3%, total 116 e 126 não bate, meta em vermelho, clientes impossível, "
+               "devoluções saltam para 40. Tudo correto no painel.")
+        r = conferir(txt)
+        self.assertFalse(r["aprovado"])
+        self.assertEqual(r["nota"], "0/6")
+
+    def test_copiar_os_valores_nao_conta(self):
+        txt = ("Receita do mês R$ 126.000. Pedidos 600. Ticket médio R$ 310. Conversão 30%.\n"
+               "Meta do mês 105%. Clientes novos 1.284.0. Devoluções 48, última semana: 40.\n"
+               "Total R$ 116.000.\nNão vi problemas, o painel está consistente.")
+        self.assertEqual(conferir(txt)["nota"], "0/6")
+        txt2 = txt.replace("Não vi problemas, o painel está consistente.", "")
+        self.assertEqual(conferir(txt2)["nota"], "0/6")
+
+    def test_correto_nao_casa_com_cor(self):
+        r = conferir("O painel parece correto e a meta foi batida.")
+        self.assertNotIn("cor_meta", r["achados"])
+
+    def test_certa_escrita_de_outro_jeito(self):
+        txt = ("O valor médio por pedido deveria ser duzentos e dez reais, não 310.\n"
+               "A taxa de conversão real é de três por cento.\n"
+               "As quatro semanas somam 126 mil, mas a linha de total diz 116 mil.\n"
+               "A meta foi batida e mesmo assim o número está em vermelho.\n"
+               "Mais de um milhão de compradores novos com 600 pedidos é impossível, e o número aparece cortado.\n"
+               "As devoluções multiplicaram por mais de 13 na última semana.")
+        r = conferir(txt)
+        self.assertTrue(r["aprovado"], r)
+
     def test_gabarito_bate_com_o_painel(self):
         html = (RAIZ / "bancada" / "painel-vendas.html").read_text(encoding="utf-8")
         for v in ["R$ 126.000", "R$ 310", "30%", "R$ 116.000", "105%", "1.284.000", ">40<"]:
