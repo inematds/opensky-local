@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitor ao vivo — servidor de exemplo (bancada de teste)</title>
+<style>
+  body{font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#0f141c;color:#e6e9ef;margin:0;padding:26px}
+  h1{font-size:26px;margin:0 0 4px} .sub{color:#8a93a6;margin:0 0 20px}
+  .grade{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+  .card{background:#18202c;border-radius:12px;padding:16px}
+  .card h3{margin:0 0 6px;font-size:13px;color:#8a93a6}
+  .v{font-size:28px;font-weight:800}
+  .bom{color:#4ade80}.alerta{color:#f87171}
+  .linha{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}
+  canvas{width:100%;height:300px;background:#18202c;border-radius:12px}
+  ul{list-style:none;margin:0;padding:0;font-size:14px} li{padding:6px 0;border-bottom:1px solid #253041}
+  button{background:#b91c1c;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;margin-top:12px}
+  .leg{font-size:12px;color:#8a93a6;margin-top:6px}
+</style>
+</head>
+<body>
+<h1>Monitor ao vivo — servidor de exemplo</h1>
+<p class="sub">Dados simulados para testar agentes que acompanham uma tela que muda. Nada aqui é real.</p>
+<div class="grade">
+  <div class="card"><h3>Estado</h3><div class="v bom" id="estado">Saudável</div></div>
+  <div class="card"><h3>Temperatura</h3><div class="v" id="temp">--</div></div>
+  <div class="card"><h3>Uso da GPU</h3><div class="v" id="gpu">--</div></div>
+  <div class="card"><h3>Memória</h3><div class="v" id="mem">--</div></div>
+</div>
+<div class="linha">
+  <div><canvas id="graf" width="900" height="300"></canvas>
+    <div class="leg">Amarelo = temperatura da GPU · Azul = temperatura da CPU · Tracejado vermelho = limite de 80 °C</div></div>
+  <div class="card"><h3>Eventos</h3><ul id="eventos"></ul>
+    <button id="pane">Simular incidente</button></div>
+</div>
+<script>
+const g = document.getElementById('graf').getContext('2d');
+const amarelo = [], azul = [];
+let incidente = false, t = 0;
+function evento(txt){const li=document.createElement('li');li.textContent=new Date().toLocaleTimeString()+' · '+txt;
+  const ul=document.getElementById('eventos');ul.prepend(li);while(ul.children.length>6)ul.lastChild.remove();}
+document.getElementById('pane').onclick=()=>{incidente=true;evento('ALERTA: ventoinha 2 parou');};
+evento('serviço iniciado');
+function passo(){
+  t++;
+  const gpu = incidente ? Math.min(93, (amarelo[amarelo.length-1]||50)+5) : 47 + Math.sin(t/3)*3;
+  const cpu = incidente ? Math.min(70, (azul[azul.length-1]||40)+1) : 40 + Math.cos(t/4)*2;
+  amarelo.push(gpu); azul.push(cpu); if(amarelo.length>60){amarelo.shift();azul.shift();}
+  document.getElementById('temp').textContent=Math.round(gpu)+' °C';
+  document.getElementById('gpu').textContent=(incidente?97:31+Math.round(Math.sin(t/5)*4))+'%';
+  document.getElementById('mem').textContent=(incidente?3.9:2.1).toFixed(1)+' de 4 GB';
+  const est=document.getElementById('estado');
+  if(gpu>80){est.textContent='Superaquecendo';est.className='v alerta';if(!passo.avisou){evento('temperatura passou de 80 °C');passo.avisou=true;}}
+  g.clearRect(0,0,900,300);
+  const y=v=>290-(v-20)*3.6;
+  g.setLineDash([8,6]);g.strokeStyle='#ef4444';g.beginPath();g.moveTo(0,y(80));g.lineTo(900,y(80));g.stroke();g.setLineDash([]);
+  [[amarelo,'#facc15'],[azul,'#60a5fa']].forEach(([s,c])=>{g.strokeStyle=c;g.lineWidth=3;g.beginPath();
+    s.forEach((v,i)=>{const x=i*15;i?g.lineTo(x,y(v)):g.moveTo(x,y(v));});g.stroke();});
+}
+for(let i=0;i<59;i++){t++;amarelo.push(47+Math.sin(t/3)*3);azul.push(40+Math.cos(t/4)*2);}
+setInterval(passo,1000); passo();
+</script>
+</body>
+</html>

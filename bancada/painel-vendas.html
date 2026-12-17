@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de vendas — Loja Exemplo (bancada de teste)</title>
+<style>
+  body{font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#f4f5f7;color:#1d2433;margin:0;padding:28px}
+  h1{font-size:28px;margin:0 0 4px} .sub{color:#5b6475;margin:0 0 24px}
+  .grade{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+  .card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .card h3{margin:0 0 8px;font-size:14px;color:#5b6475;font-weight:600}
+  .card .v{font-size:30px;font-weight:800}
+  .card .n{font-size:13px;color:#5b6475;margin-top:6px}
+  .ok{color:#15803d} .ruim{color:#b91c1c}
+  .estreito{width:118px;white-space:nowrap;overflow:hidden}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+  th,td{padding:10px 14px;text-align:right;border-bottom:1px solid #eceef2} th:first-child,td:first-child{text-align:left}
+  tfoot td{font-weight:800}
+  .dupla{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+  svg text{font-size:12px;fill:#5b6475}
+  .aviso{font-size:12px;color:#5b6475;margin-top:28px}
+</style>
+</head>
+<body>
+<h1>Painel de vendas — novembro</h1>
+<p class="sub">Loja Exemplo · dados fictícios para testar agentes que leem a tela</p>
+
+<div class="grade">
+  <div class="card"><h3>Receita do mês</h3><div class="v">R$ 126.000</div><div class="n">meta R$ 120.000</div></div>
+  <div class="card"><h3>Pedidos</h3><div class="v">600</div><div class="n">visitas: 20.000</div></div>
+  <div class="card"><h3>Ticket médio</h3><div class="v">R$ 310</div><div class="n">receita ÷ pedidos</div></div>
+  <div class="card"><h3>Conversão</h3><div class="v">30%</div><div class="n">pedidos ÷ visitas</div></div>
+  <div class="card"><h3>Meta do mês</h3><div class="v ruim">105%</div><div class="n">meta batida</div></div>
+  <div class="card"><h3>Clientes novos</h3><div class="v estreito">1.284.000 clientes</div><div class="n">no mês</div></div>
+  <div class="card"><h3>Devoluções</h3><div class="v">48</div><div class="n">última semana: 40</div></div>
+  <div class="card"><h3>Avaliação</h3><div class="v ok">4,7</div><div class="n">de 5</div></div>
+</div>
+
+<div class="dupla">
+  <table>
+    <thead><tr><th>Semana</th><th>Receita</th><th>Pedidos</th></tr></thead>
+    <tbody>
+      <tr><td>Semana 1</td><td>R$ 30.000</td><td>140</td></tr>
+      <tr><td>Semana 2</td><td>R$ 28.500</td><td>135</td></tr>
+      <tr><td>Semana 3</td><td>R$ 35.000</td><td>165</td></tr>
+      <tr><td>Semana 4</td><td>R$ 32.500</td><td>160</td></tr>
+    </tbody>
+    <tfoot><tr><td>Total</td><td>R$ 116.000</td><td>600</td></tr></tfoot>
+  </table>
+  <div class="card">
+    <h3>Devoluções por semana</h3>
+    <svg viewBox="0 0 320 170" width="100%" role="img" aria-label="Devoluções por semana: 2, 3, 3, 40">
+      <line x1="30" y1="140" x2="310" y2="140" stroke="#cfd4dc"/>
+      <polyline fill="none" stroke="#2563eb" stroke-width="3" points="50,135 130,132 210,132 290,30"/>
+      <circle cx="290" cy="30" r="5" fill="#2563eb"/>
+      <text x="40" y="158">S1</text><text x="120" y="158">S2</text><text x="200" y="158">S3</text><text x="280" y="158">S4</text>
+      <text x="44" y="126">2</text><text x="124" y="124">3</text><text x="204" y="124">3</text><text x="270" y="24">40</text>
+    </svg>
+    <div class="n">sem anotação na semana 4</div>
+  </div>
+</div>
+
+<p class="aviso">Bancada do kit opensky-local (INEMA). Este painel tem erros de propósito. O gabarito está em gabarito.json; não abra antes de testar o agente.</p>
+</body>
+</html>

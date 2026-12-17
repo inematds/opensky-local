@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenSky Local — el agente que maneja tu PC y solo usa la IA cuando necesita ver la pantalla</title>
+<meta name="description" content="Instala OpenSky, un agente de código abierto para Windows, Mac y Linux. Ejecuta comandos simples sin IA, puede analizar la pantalla en tu PC y se detiene antes de hacer clic. Kit gratis.">
+<meta property="og:title" content="OpenSky Local: el agente que maneja tu PC sin enviar todo a la nube">
+<meta property="og:description" content="Ejecuta comandos simples sin IA, analiza la pantalla en tu PC y se detiene antes de hacer clic. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/opensky-local/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/opensky-local/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/opensky-local/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/opensky-local/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.cn{position:relative;display:flex;flex-direction:column;gap:12px;padding:18px 16px;min-height:250px;font-family:Inter,system-ui,sans-serif}
+.cn [data-at]{opacity:.12;transform:translateY(6px);transition:opacity .45s,transform .45s}
+.cn [data-at].on{opacity:1;transform:none}
+.cn-barra{align-self:flex-start;background:var(--card2,#1b2130);border:1px solid var(--line,#2a3142);border-radius:999px;padding:8px 14px;font-weight:600}
+.cn-chip{align-self:flex-start;background:rgba(34,197,94,.14);color:#4ade80;border-radius:8px;padding:6px 10px;font-size:.85rem;font-weight:700}
+.cn-pag{border:1px solid var(--line,#2a3142);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px;height:92px;overflow:hidden}
+.cn-pag span{font-family:Sora,sans-serif;font-weight:700;font-size:.9rem}
+.cn-pag i{display:block;height:7px;border-radius:4px;background:var(--line,#2a3142)}
+.cn-pag.on span:first-child{animation:sobe 1.2s ease forwards}
+@keyframes sobe{to{margin-top:-46px}}
+.cn-tempo{font-family:"JetBrains Mono",monospace;color:var(--amb,#E2A23B);font-weight:700}
+.cn-foto{align-self:flex-start;border:2px dashed var(--amb,#E2A23B);border-radius:10px;padding:10px 14px;font-weight:600}
+.cn-rota{display:flex;gap:10px;align-items:center;font-size:.9rem;font-weight:700}
+.cn-rota .loc{background:rgba(34,197,94,.14);color:#4ade80;padding:6px 10px;border-radius:8px}
+.cn-rota .nuv{background:rgba(56,189,248,.14);color:#38bdf8;padding:6px 10px;border-radius:8px}
+.cn-rota .ou{opacity:.6;font-weight:400}
+.cn-alvo{align-self:flex-start;display:flex;gap:10px;align-items:center}
+.cn-alvo b{background:#dc2626;color:#fff;padding:8px 16px;border-radius:8px;outline:3px solid #38bdf8;outline-offset:4px}
+.cn-alvo em{font-style:normal;font-size:.85rem;color:#38bdf8;font-weight:700}
+.cn-fluxo{display:flex;gap:8px;align-items:center;font-size:1.3rem}
+.cn-fluxo b{font-size:.9rem;color:#38bdf8}
+.cn-fluxo.on span{animation:pulsa 1s ease-in-out infinite}
+@keyframes pulsa{50%{opacity:.35}}
+.cn-sil{font-style:italic;opacity:.8}
+.cn-cor{display:flex;gap:10px;align-items:center;font-weight:600}
+.cn-cor i{width:34px;height:34px;border-radius:50%;background:#2563eb;display:block}
+.cn-cor.on i{animation:troca 1.2s ease forwards}
+@keyframes troca{to{background:#facc15}}
+.cn-stop{align-self:flex-start;background:rgba(220,38,38,.15);color:#f87171;border-radius:8px;padding:6px 12px;font-weight:700}
+@media (prefers-reduced-motion:reduce){.cn [data-at]{opacity:1;transform:none;transition:none}.cn-pag.on span:first-child,.cn-fluxo.on span,.cn-cor.on i{animation:none}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🖱️ OpenSky Local</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">3 caminos</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">OpenSky Local</span> <span class="esp">el agente de código abierto que maneja tu computadora con una IA que funciona en el mismo equipo</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">La IA maneja tu PC.</span> <span class="l">Lo básico va sin IA.</span> <span class="l">Controlas tu pantalla.</span></span>
+</h1>
+<p class="lead">OpenSky es un agente gratis y de código abierto que abre apps, hace clic y escribe por ti en Windows, Mac y Linux. Para acciones sencillas, como desplazarse por la página, no usa IA ni toma capturas de pantalla. Si necesita ver la pantalla, la IA puede funcionar en tu computadora. Este kit te muestra cómo se procesa cada instrucción y pone a prueba al agente antes de que confíes en él.</p>
+</div>
+<figure class="f2"><img alt="Banner de OpenSky Local: el agente que maneja tu PC y solo usa la IA cuando necesita ver la pantalla" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="#importantes">Qué sale de tu PC</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis y de código abierto (licencia MIT). Windows, Mac y Linux.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Puedes desplazarte por la página, abrir una app o abrir una pestaña nueva sin IA, sin capturas de pantalla y sin internet.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>En la prueba oficial, un modelo de visión pequeño que funcionaba en la computadora encontró 7 de 7 botones.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Computadora con la barra de comandos del agente abierta en la pantalla" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">En una frase</p>
+<p class="frase"><strong>Instalas OpenSky, un agente que maneja tu computadora por voz o por texto, y eliges dónde funciona su IA: en tu computadora o en la nube.</strong> Este kit gratuito trae tres cosas:</p>
+<ul class="tres-j">
+<li>el enrutador: te avisa si puede ejecutar la instrucción sin IA o si necesita enviar una captura de pantalla a un modelo;</li>
+<li>el selector: te recomienda una conexión según lo que necesites (privacidad, voz o suscripción) y te dice qué datos salen de tu computadora;</li>
+<li>el entorno de prueba: incluye un panel de ventas con 6 errores puestos a propósito y un monitor que cambia. Así puedes darle un puntaje al agente antes de usarlo con datos reales.</li>
+</ul>
+<p class="mut">OpenSky es un proyecto nuevo. El repositorio se creó el 14 de diciembre de 2026 y la versión 0.8.0 salió el 16 de diciembre. OpenSky no es de OpenAI.</p>
+<h2 style="margin-top:44px">Qué es un agente informático</h2>
+<p class="sub">Es una IA que usa tu computadora igual que tú: mira la pantalla, mueve el mouse, hace clic y escribe. Lo habitual es enviar una captura de pantalla a la IA en cada paso, incluso para desplazarse por la página. OpenSky ejecuta directamente los comandos que reconoce y solo recurre a la IA cuando necesita interpretar lo que hay en pantalla.</p>
+
+<p class="analogia"><b>Como en el día a día:</b> en una tienda, el cajero puede abrir la caja por su cuenta. Solo llama al gerente cuando surge algo que no sabe resolver. OpenSky es el cajero y la IA que interpreta la pantalla es el gerente.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Desarrollador que trabaja desde casa frente a monitores con código" class="quem-img" height="507" loading="lazy" src="../assets/quem-dev.jpg" width="760"/>
+<h3>Quieres un agente sin enviar lo que ves en pantalla a la nube</h3>
+<p>Ya usas IA en el trabajo y quieres que pueda manejar tu computadora. En tu pantalla hay código, datos de clientes y contraseñas. Quieres que la IA pueda ver la pantalla desde tu propia computadora.</p>
+<p class="usa">Usa el selector en modo privado y la guía paso a paso de Ollama</p></article>
+<article class="pub"><img alt="Analista que revisa un panel con gráficos de ventas en el monitor" class="quem-img" height="507" loading="lazy" src="../assets/quem-analista.jpg" width="760"/>
+<h3>Revisas paneles y hojas de cálculo</h3>
+<p>Antes de dejar que una IA revise tus cifras y señale errores, quieres saber qué tan bien lo hace. El banco de pruebas te da un puntaje según cuántos de los 6 errores encontró.</p>
+<p class="usa">Usa el banco de pruebas y el verificador</p></article>
+<article class="pub"><img alt="Persona en la cocina que le habla a la computadora portátil con las manos llenas de harina" class="quem-img" height="507" loading="lazy" src="../assets/quem-voz.jpg" width="760"/>
+<h3>Quieres controlar la computadora con la voz</h3>
+<p>Tienes las manos ocupadas, estás siguiendo una receta en pantalla o simplemente no quieres usar el mouse. Quieres decir «desplázate hacia abajo» y ver cómo baja la página al instante, gratis.</p>
+<p class="usa">Usa los comandos locales y el control por voz en tu computadora (Whisper)</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Los seis puntos del kit: comandos simples sin IA, la IA solo ve la pantalla cuando hace falta, Ollama y Whisper en tu computadora, qué datos salen de tu computadora, confirmación antes de un clic riesgoso y un entorno de prueba con errores intencionales" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<h2>De la instrucción al clic en 4 pasos</h2>
+<p class="sub">Hablas o escribes. OpenSky decide cómo proceder y tú apruebas las acciones riesgosas.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Dictas o escribes la instrucción</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Abre la barra (Ctrl+Espacio) y escribe o habla. Whisper, un programa de código abierto, puede convertir tu voz en texto en tu propia computadora.</p></div>
+<p class="porque"><span>Por qué</span> Con Whisper en tu computadora, el audio se queda ahí.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Decide si es un comando o una pregunta</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Si reconoce el comando ("baja en la página", "abre la calculadora", "nueva pestaña"), lo ejecuta enseguida. Si necesita ver la pantalla ("¿cuánta mozzarella?", "señala el botón «Salvar»"), toma una captura y se la envía a la IA.</p></div>
+<p class="porque"><span>Por qué</span> Para desplazarse por la página basta con un comando. Así ahorras tiempo y la captura de tu pantalla se queda en tu computadora.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>La IA analiza la captura y propone una acción</h3></header>
+<div class="quem"><span class="tag ia">La IA</span><p>La IA que elegiste recibe la instrucción y la captura. Luego propone dónde hacer clic o qué escribir. Puedes usar un modelo en tu computadora (Ollama) o en la nube (ChatGPT, Gemini).</p></div>
+<p class="porque"><span>Por qué</span> Decides adónde va la captura de tu pantalla y solo pagas cuando quieres.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>Pide confirmación antes de un clic riesgoso</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Si la acción implica pagar, enviar, borrar, instalar o aceptar términos, aparece una vista previa con la acción, la aplicación y el texto exacto.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Revisa la vista previa y haz clic en "permitir só desta vez" o cancela. Si mueves el mouse, el programa se detiene.</p></div>
+<p class="porque"><span>Por qué</span> En cuanto das tu permiso, el programa hace clic en tu sistema. No hay modo de prueba.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Los 3 caminos</p>
+<h2>¿Cómo funciona cada camino? Sin IA, IA que ve la pantalla y pantalla en vivo</h2>
+<p class="sub">Cada instrucción sigue uno de estos tres caminos. El camino determina cuánto tarda, cuánto cuesta y qué datos salen de tu PC.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Comando local</span><button data-btn="" type="button">Pausar</button></div>
+<div class="cn cn-local">
+<div class="cn-barra" data-at="1">🎙️ "Desplázate hacia abajo"</div>
+<div class="cn-chip" data-at="2">sin IA · sin captura · sin internet</div>
+<div class="cn-pag" data-at="3"><span>Ingredientes</span><i></i><i></i><i></i><span>Preparación</span><i></i></div>
+<div class="cn-tempo" data-at="4">369 ms desde que terminas de hablar hasta que se ejecuta el comando</div>
+</div></div>
+<div class="jl-txt">
+<p class="num">Camino 1</p>
+<h3>Comando local</h3>
+<p class="bom">El programa ya sabe qué hacer y actúa sin IA.</p>
+<p>Puedes desplazarte, abrir una app o una pestaña nueva, hacer zoom, copiar la pantalla, grabar unos segundos o mostrar una etiqueta. Puedes escribir o decir el comando en portugués ("Desplázate hacia abajo", "Abre la calculadora") o en inglés. También puedes guardar una rutina de hasta 8 comandos y repetirla.</p>
+<p class="analogia">Como en el día a día: cuando presionas "volumen +" en el control remoto, el volumen sube sin que nadie tenga que pensar.</p>
+<ul class="chips"><li>gratis</li><li>nada sale de tu PC</li><li>deja la app que quieres usar al frente para que el comando se ejecute al instante</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>IA que ve la pantalla</span><button data-btn="" type="button">Pausar</button></div>
+<div class="cn cn-visao">
+<div class="cn-barra" data-at="1">🎙️ "Señala el botón de inicio"</div>
+<div class="cn-foto" data-at="2">📸 captura de pantalla</div>
+<div class="cn-rota" data-at="3"><span class="loc">Ollama en tu PC</span><span class="ou">o</span><span class="nuv">nube</span></div>
+<div class="cn-alvo" data-at="4"><b>▶ "Iniciar"</b><em>marcado</em></div>
+</div></div>
+<div class="jl-txt">
+<p class="num">Camino 2</p>
+<h3>IA que ve la pantalla</h3>
+<p class="bom">Sirve para leer, encontrar o señalar algo en la pantalla.</p>
+<p>"¿Cuánta mozzarella?", "¿Qué dice este error?", "Señala el botón para guardar". La IA que elijas recibe una captura de pantalla del momento. Con Ollama y el modelo Qwen3-VL de 2B, todo se queda en tu PC. Antes de enviar la captura, OpenSky busca el botón por su nombre en la propia ventana. Si lo encuentra, puede señalarlo sin usar IA.</p>
+<p class="analogia">Como en el día a día: le mandas una foto a un amigo y le preguntas "¿Dónde está esto?". Aquí puedes elegir si ese amigo está en tu casa o lejos.</p>
+<ul class="chips"><li>1 a 5 segundos</li><li>elige entre tu PC y la nube</li><li>"señala" marca el botón sin hacer clic</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Pantalla en vivo</span><button data-btn="" type="button">Pausar</button></div>
+<div class="cn cn-vivo">
+<div class="cn-fluxo" data-at="1"><span>🎙️</span><span>🖥️</span><b>→ a la nube sin parar</b></div>
+<div class="cn-sil" data-at="2">… silencio … sigue enviando</div>
+<div class="cn-cor" data-at="3"><i></i>detectó un cambio en la pantalla</div>
+<div class="cn-stop" data-at="4">⏹ "Stop" detiene el envío</div>
+</div></div>
+<div class="jl-txt">
+<p class="num">Camino 3</p>
+<h3>Pantalla en vivo</h3>
+<p class="bom">El programa sigue los cambios en la pantalla mientras hablas.</p>
+<p>Mientras Gemini Live escucha, el audio del micrófono y las imágenes de la pantalla principal se envían a Google de forma continua, incluso cuando guardas silencio. Se envía hasta un cuadro por segundo. Es el camino más útil para ver algo que cambia, como un gráfico en vivo o un video. También es el que más datos comparte. MiniCPM Live funciona en tu PC. Responde preguntas sobre la pantalla, pero no ejecuta acciones en tu PC.</p>
+<p class="analogia">Como en el día a día: haces una videollamada con la cámara apuntando a la pantalla. Hasta que apagas la cámara, la otra persona ve todo, incluso las notificaciones que llegan.</p>
+<ul class="chips"><li>clave de Google gratis con límite de uso</li><li>cierra las ventanas privadas</li><li>presiona "Stop" al salir</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Comando local</th><th>IA que ve la pantalla</th><th>Pantalla en vivo</th></tr></thead>
+<tbody>
+<tr><th>Ejemplo</th><td>"Desplázate hacia abajo"</td><td>"Señala el botón para guardar"</td><td>"¿El gráfico superó el límite?"</td></tr>
+<tr><th>¿Usa IA?</th><td>no</td><td>sí, la que elijas</td><td>sí, todo el tiempo que escucha</td></tr>
+<tr><th>Qué sale de tu PC</th><td>nada</td><td>la instrucción + 1 captura de pantalla (nada con Ollama)</td><td>audio del micrófono e imágenes de la pantalla, sin parar</td></tr>
+<tr><th>Costo</th><td>cero</td><td>cero en tu PC. En la nube, pagas la suscripción o la API</td><td>gratis hasta el límite, luego pagas según el uso</td></tr>
+<tr><th>Medido (prueba oficial)</th><td>369 ms desde que terminas de hablar hasta que se ejecuta el comando</td><td>1,14 s con el modelo de 2B en tu PC</td><td>1,31 s para detectar un color nuevo</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas importantes</p>
+<h2>Tres preguntas antes de dejar que el programa haga clic</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>¿Qué sale de mi computadora?</h3>
+<p class="sub">Depende de la conexión. El proyecto explica qué se envía en cada caso. Esto es lo que más pesa al elegir.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Se queda en tu PC</h3>
+<ul class="lista sim">
+<li><div><strong>Comando local</strong><span>sin IA ni capturas de pantalla.</span></div></li>
+<li><div><strong>Ollama o MonstarX Studio</strong><span>la captura de pantalla se envía al modelo de visión que se ejecuta en tu PC.</span></div></li>
+<li><div><strong>Voz con Whisper</strong><span>el audio se transcribe en tu PC.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Sale de tu PC</h3>
+<ul class="lista">
+<li><div><strong>ChatGPT con suscripción</strong><span>la instrucción y la captura de pantalla se envían a ChatGPT.</span></div></li>
+<li><div><strong>Gemini Live</strong><span>transmite sin pausa el audio del micrófono y lo que se ve en pantalla mientras te escucha.</span></div></li>
+<li><div><strong>Clave gratuita de Google AI Studio</strong><span>en el plan gratuito, Google puede usar lo que envías para mejorar sus productos.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> puedes hablar en la sala de tu casa o llamar a alguien. Si vas a compartir una hoja de sueldos, un contrato o datos de clientes, quédate en la sala y usa un modelo en tu PC.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>¿Y si hace clic en el lugar equivocado?</h3>
+<p class="sub">Puede pasar. La IA puede entender mal la instrucción, elegir la ventana equivocada o seguir instrucciones maliciosas que aparecen en la página. OpenSky tiene frenos y puedes elegir el nivel.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Qué frenos tiene</h3>
+<ul class="lista sim">
+<li><div><strong>Pide permiso antes de una acción de riesgo</strong><span>por ejemplo, pagar, enviar, publicar, borrar, instalar o aceptar términos. El programa en tu PC decide cuándo pedir permiso según el nombre del botón, la aplicación y la tecla.</span></div></li>
+<li><div><strong>Nivel "a cada clique e tecla"</strong><span>pide permiso antes de cada acción. Úsalo para tareas delicadas.</span></div></li>
+<li><div><strong>Se detiene cuando intervienes</strong><span>mueve el mouse o presiona Esc para detenerlo.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Qué queda fuera del alcance de los frenos</h3>
+<ul class="lista">
+<li><div><strong>Sin modo de prueba</strong><span>en cuanto apruebas un clic, el sistema lo ejecuta.</span></div></li>
+<li><div><strong>"Stop" cancela las acciones pendientes</strong><span>los clics que ya se hicieron siguen teniendo efecto.</span></div></li>
+<li><div><strong>Botón con nombre engañoso</strong><span>una página puede llamar "ok" a un botón que borra algo. Por eso existe el nivel máximo.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> imagina que le das la llave del auto a alguien que acaba de empezar a trabajar estacionando autos. Primero lo dejas practicar en un estacionamiento vacío (el entorno de pruebas del kit). Después te sientas a su lado (apruebas cada clic).</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>¿OpenSky o Skydive de OpenAI?</h3>
+<p class="sub">Skydive es el agente de OpenAI que controla tu computadora desde ChatGPT. OpenSky es un proyecto independiente y de código abierto que se presenta como alternativa.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Skydive</h3>
+<ul class="lista">
+<li><div><strong>Solo en Mac</strong><span>macOS 26 o posterior.</span></div></li>
+<li><div><strong>Planes de pago</strong><span>ChatGPT Pro o Business Premium.</span></div></li>
+<li><div><strong>Solo OpenAI</strong><span>usa la IA de ChatGPT.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>OpenSky</h3>
+<ul class="lista sim">
+<li><div><strong>Windows, Mac y Linux</strong><span>con instalador o en versión portátil.</span></div></li>
+<li><div><strong>Gratis y de código abierto</strong><span>tiene licencia MIT. Solo pagas por la IA en la nube si la usas.</span></div></li>
+<li><div><strong>Eliges la IA</strong><span>ChatGPT, Gemini, OpenRouter o un modelo en tu PC.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> puedes elegir un auto de concesionaria con mantenimiento incluido o uno armado por un aficionado, al que puedes abrirle el capó y hacerle ajustes. El segundo acaba de salir, tiene tres días y cambia cada semana.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de instalar</p>
+<h2>Qué necesitas y qué no promete el kit</h2>
+<p class="sub"><strong>No probamos OpenSky aquí:</strong> nuestra computadora usa Linux con un procesador ARM. La aplicación está disponible para Windows, Mac con Apple Silicon y Linux x64. Probamos el kit y citamos los resultados de la prueba oficial, que se hizo en una Mac.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Windows 10 u 11, una Mac con chip de Apple o Linux x64 de 64 bits.</strong><span>El archivo que necesitas está en la página de versiones del proyecto.</span></div></li>
+<li><div><strong>Para usar la IA en tu computadora, necesitas Ollama.</strong><span>Ollama es un programa gratis que ejecuta modelos de IA en tu computadora. El modelo recomendado tiene 2 mil millones de parámetros y es de los pequeños.</span></div></li>
+<li><div><strong>Para usar el kit, necesitas Python 3.</strong><span>Python es el lenguaje en el que se escribió el kit. El 17 de diciembre de 2026, el kit superó 17 de 17 pruebas en Linux con Python 3.12.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>El kit no promete</h3>
+<ul class="lista">
+<li><div><strong>Instalar OpenSky por ti.</strong><span>Con la instrucción de abajo, tu IA te guía durante la instalación y te pide que confirmes cada paso.</span></div></li>
+<li><div><strong>Que el agente acierte siempre.</strong><span>El entorno de pruebas muestra el puntaje en un panel. El resultado de 7 de 7 en la prueba oficial se obtuvo con 7 imágenes de una sola aplicación.</span></div></li>
+<li><div><strong>Que todo siga igual.</strong><span>OpenSky publica una versión nueva casi todos los días. Vuelve a revisar los permisos con cada actualización.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Para empezar, pega esta instrucción en tu IA</h2>
+<ol class="tres">
+<li><p>Abre Claude Code o Codex en una carpeta tuya. Estas IA trabajan con archivos de tu computadora y siempre te piden permiso.</p></li>
+<li><p>Pega la instrucción. La IA lee el kit, te pregunta qué necesitas y te explica qué conexión usar y qué datos salen de tu computadora.</p></li>
+<li><p>Si das el visto bueno, te guía en la instalación, la primera prueba sin IA y la evaluación en el banco de pruebas. Si el agente encuentra menos de 6 de 6 errores, todavía no puede revisar tus números por su cuenta.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>El texto es para la IA. Solo tienes que copiarlo.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/opensky-local (el README y la carpeta kit). Explícame en palabras sencillas qué hace OpenSky, qué datos salen de mi computadora con cada conexión y qué riesgos hay. No instales ni cambies nada sin mi permiso. Primero, pregúntame qué sistema uso, si quiero que todos los datos se queden en mi computadora, si tengo una suscripción a ChatGPT y cuánta memoria tengo. Descarga el kit en una carpeta mía, ejecuta las pruebas y muéstrame que todas pasaron. Ejecuta "python3 -m kit escolher" con mis respuestas y explícame la recomendación. Si te doy el visto bueno, muéstrame qué archivo elegir en la página oficial de versiones y cómo verificar el SHA256. Después, guíame paso a paso con la instalación y los permisos. La primera prueba es sin IA: "label Hola" y "Desplázate hacia abajo". Luego, abre el banco de pruebas del kit y dame la instrucción del panel de ventas lista para copiar. La pego en OpenSky. Con su respuesta, ejecuta "python3 -m kit conferir" y dime el puntaje. Recuérdame activar la aprobación "a cada clique e tecla" antes de hacer cualquier cosa que implique manejar dinero, enviar algo o eliminar algo.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Solo quieres saber cómo funciona, sin instalarlo?</h3><p class="mut">Esta guía y los videos muestran qué hace OpenSky. El proyecto tiene demostraciones grabadas en su página oficial (github.com/saadkamal/opensky, consultada el 17 de diciembre de 2026).</p></div>
+<div class="bloco"><h3>¿Dónde se descarga?</h3><p class="mut">Encontrarás los instaladores de OpenSky para Windows, Mac y Linux en la página de versiones del proyecto oficial. El kit viene en una carpeta con archivos y no requiere instalación. El repositorio está en <a href="https://github.com/inematds/opensky-local" target="_blank" rel="noopener">github.com/inematds/opensky-local</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y los archivos están en el <a href="https://github.com/inematds/opensky-local/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para armarlo desde cero, consulta el <a href="https://github.com/inematds/opensky-local/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">manual de implementación</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Mira el proyecto en video</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Los números de la prueba oficial y del kit</h2>
+<div class="numeros">
+<div class="numero"><b>369 ms</b><span>desde que se termina de decir «Desplázate hacia abajo» hasta la instrucción de desplazarse. Con Whisper ya cargado y sin captura de pantalla (309 ms al repetir la prueba). Mac M3 Max de 48 GB.</span></div>
+<div class="numero"><b>7 de 7</b><span>botones que Qwen3-VL de 2B encontró en Ollama, en 1,14 s por botón (mediana). Gemma 3 de 4B encontró 1 de 7. Las 7 imágenes son de una sola app.</span></div>
+<div class="numero"><b>7,7 ms</b><span>para mostrar una etiqueta en pantalla, sin IA (20 intentos, antes de que se actualice la pantalla).</span></div>
+<div class="numero"><b>17 de 17</b><span>pruebas del kit superadas el 17 de diciembre de 2026. Se verificó cómo se procesan las instrucciones en 3 idiomas, cómo se elige la conexión y el puntaje del banco de pruebas.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Fuentes: docs/latency.md y README del repositorio oficial github.com/saadkamal/opensky (versión 0.8.0, consultados el 17 de diciembre de 2026). Allí están los datos del equipo y los registros sin procesar. Pruebas del kit: carpeta tests.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas antes de empezar</h2>
+<div class="faq">
+<details><summary>¿Necesito saber programar?</summary><p>No. Pega la instrucción en tu IA y di que sí en cada paso. OpenSky es una aplicación como cualquier otra y trae su propio instalador.</p></details>
+<details><summary>¿Cuesta algo?</summary><p>OpenSky y el kit son gratis. Los comandos locales y el modelo en tu computadora no cuestan nada. En la nube, pagas la suscripción a ChatGPT o el uso de la API. Gemini tiene una cuota gratuita.</p></details>
+<details><summary>¿Funciona en portugués?</summary><p>Sí. Los comandos locales aceptan instrucciones en portugués, como «Desplázate hacia abajo» y «Abre la calculadora». Whisper multilingüe entiende lo que dices. La interfaz de la aplicación está en inglés.</p></details>
+<details><summary>¿Mi computadora puede ejecutar la IA local?</summary><p>El modelo recomendado es pequeño (2 mil millones de parámetros) y fue el más rápido en la prueba oficial. El tiempo de 1,14 s se midió en una Mac potente. En una laptop común, tardará más. Ejecuta "python3 -m kit escolher" e indica cuánta memoria tiene tu computadora.</p></details>
+<details><summary>¿Hace todo por su cuenta sin que lo supervise?</summary><p>No debería. El proyecto pide que supervises cada acción y hagas pruebas con datos ficticios. Empieza en el entorno de prueba y mantén activada la aprobación de cada clic para las acciones delicadas.</p></details>
+<details><summary>¿Es seguro instalar algo que salió hace tres días?</summary><p>Es de código abierto. Cada versión incluye un archivo de verificación (SHA256) y el proyecto publica sus reglas de seguridad. Como acaba de salir, verifica el archivo, haz pruebas con datos ficticios y actualiza con cuidado.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>¿Qué le dejarías hacer a una IA en tu computadora si lo que ves en pantalla se quedara allí?</h2>
+<p>El kit OpenSky Local es gratis en inema.club, directamente en internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
+<p class="tresv"><a href="https://github.com/inematds/opensky-local/blob/main/README.es.md" target="_blank" rel="noopener">El paso a paso técnico</a><a href="https://github.com/inematds/opensky-local/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir desde cero (guía práctica)</a><a href="https://github.com/inematds/opensky-local" target="_blank" rel="noopener">El kit en GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>OpenSky Local · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/opensky-local" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='opensky-local-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
